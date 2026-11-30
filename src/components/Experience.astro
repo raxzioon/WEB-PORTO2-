@@ -35,7 +35,13 @@ import { siteContent } from '../data/content';
     <!-- Timeline Container -->
     <div class="relative border-l-[3px] border-black ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-10">
       
-      {siteContent.experience.map((item, idx) => (
+      {siteContent.experience.map((item) => {
+        const mediaItems = [
+          ...(item.media ? [item.media] : []),
+          ...(item.mediaGallery ?? []),
+        ];
+
+        return (
         <div class="timeline-item scroll-reveal relative group">
           
           <!-- Node Dot on Border -->
@@ -120,55 +126,50 @@ import { siteContent } from '../data/content';
               </div>
             )}
 
-            <!-- Media Attachment (Single Landscape or Portrait) -->
-            {item.media && (
+            <!-- Uniform Interactive Media Cards (Click for Full Size) -->
+            {mediaItems.length > 0 && (
               <div class="mt-5 pt-4 border-t-[2px] border-black/15">
                 <div
-                  class={`border-[2px] border-black bg-white p-2.5 shadow-[4px_4px_0_#000] inline-block w-full ${
-                    item.media.aspect === 'portrait' ? 'max-w-xs sm:max-w-sm' : 'max-w-lg'
+                  class={`grid gap-4 ${
+                    mediaItems.length === 1 ? 'grid-cols-1 max-w-lg' : 'grid-cols-1 md:grid-cols-2 max-w-[1044px]'
                   }`}
                 >
-                  <div
-                    class={`overflow-hidden bg-neutral-100 border border-black ${
-                      item.media.aspect === 'portrait' ? 'aspect-[3/4]' : 'aspect-[16/9]'
-                    }`}
-                  >
-                    <img 
-                      src={item.media.image} 
-                      alt={item.media.caption} 
-                      class={`w-full h-full object-cover hover:scale-105 transition-transform duration-300 ${
-                        item.media.aspect === 'portrait' ? 'object-bottom' : 'object-center'
-                      }`}
-                      loading="eager"
-                      decoding="async"
-                    />
-                  </div>
-                  <div class="font-['JetBrains_Mono'] text-xs font-bold text-neutral-900 pt-2.5 flex items-start gap-2">
-                    <span class="inline-block w-2.5 h-2.5 bg-[#7BE0B3] border border-black shrink-0 mt-0.5"></span>
-                    <span>{item.media.caption}</span>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            <!-- Media Gallery (Portrait / Multi-Photo Event Docs) -->
-            {item.mediaGallery && item.mediaGallery.length > 0 && (
-              <div class="mt-5 pt-4 border-t-[2px] border-black/15">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
-                  {item.mediaGallery.map((mediaItem) => (
-                    <div class="border-[2px] border-black bg-white p-2.5 shadow-[4px_4px_0_#000] flex flex-col justify-between">
-                      <div class="aspect-[9/16] overflow-hidden bg-neutral-100 border border-black">
-                        <img 
-                          src={mediaItem.image} 
-                          alt={mediaItem.caption} 
-                          class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300"
+                  {mediaItems.map((mediaItem) => (
+                    <div
+                      class="group/photo border-[2px] border-black bg-white p-2.5 shadow-[4px_4px_0_#000] flex flex-col justify-between cursor-pointer hover:-translate-y-0.5 transition-transform"
+                      data-exp-media-trigger
+                      data-exp-title={item.title}
+                      data-exp-org={item.organization}
+                      data-exp-period={item.period}
+                      data-exp-image={mediaItem.image}
+                      data-exp-caption={mediaItem.caption}
+                      role="button"
+                      tabindex="0"
+                      aria-label={`Lihat ukuran penuh: ${mediaItem.caption}`}
+                    >
+                      <div class="relative aspect-[16/9] overflow-hidden bg-neutral-100 border border-black">
+                        <img
+                          src={mediaItem.image}
+                          alt={mediaItem.caption}
+                          style={mediaItem.objectPosition ? `object-position: ${mediaItem.objectPosition};` : undefined}
+                          class="w-full h-full object-cover group-hover/photo:scale-105 transition-transform duration-300"
                           loading="eager"
                           decoding="async"
                         />
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover/photo:opacity-100 transition-opacity flex items-center justify-center p-3 text-center">
+                          <span class="px-3 py-1.5 bg-[#FFD23F] text-black font-['JetBrains_Mono'] text-xs font-black uppercase tracking-wider border-[2px] border-black shadow-[2px_2px_0_#000]">
+                            🔍 KLIK LIHAT UKURAN PENUH
+                          </span>
+                        </div>
                       </div>
-                      <div class="font-['JetBrains_Mono'] text-[11px] font-bold text-neutral-900 pt-2.5 flex items-start gap-2">
-                        <span class="inline-block w-2.5 h-2.5 bg-[#FFD23F] border border-black shrink-0 mt-0.5"></span>
-                        <span>{mediaItem.caption}</span>
+                      <div class="font-['JetBrains_Mono'] text-xs font-bold text-neutral-900 pt-2.5 flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-2 min-w-0">
+                          <span class="inline-block w-2.5 h-2.5 bg-[#7BE0B3] border border-black shrink-0 mt-0.5"></span>
+                          <span>{mediaItem.caption}</span>
+                        </div>
+                        <span class="text-[10px] font-black uppercase text-[#3A5BFF] shrink-0 pt-0.5">
+                          Perbesar ↗
+                        </span>
                       </div>
                     </div>
                   ))}
@@ -178,7 +179,8 @@ import { siteContent } from '../data/content';
 
           </div>
         </div>
-      ))}
+        );
+      })}
 
       <!-- Formal Education Section as Footer of Timeline -->
       <div class="scroll-reveal relative group pt-4">
@@ -216,4 +218,154 @@ import { siteContent } from '../data/content';
     </div>
 
   </div>
+
+  <!-- ========================================================================= -->
+  <!-- NEO-BRUTALIST EXPERIENCE MEDIA LIGHTBOX MODAL -->
+  <!-- ========================================================================= -->
+  <div
+    id="exp-lightbox-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="exp-modal-title"
+  >
+    <div class="relative w-full max-w-5xl max-h-[94vh] bg-[#F4F0E6] border-[4px] border-black shadow-[10px_10px_0_#000] flex flex-col overflow-hidden">
+      <!-- Top Bar -->
+      <div class="bg-[#FFD23F] border-b-[3px] border-black px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 bg-black text-white font-['JetBrains_Mono'] text-xs font-bold uppercase tracking-wider shrink-0">
+            DOKUMENTASI KEGIATAN
+          </span>
+          <span id="exp-modal-period" class="font-['JetBrains_Mono'] text-xs font-black text-black uppercase truncate"></span>
+        </div>
+        <button
+          id="exp-modal-close"
+          type="button"
+          class="px-3 py-1 bg-white hover:bg-[#B3202A] hover:text-white text-black font-['JetBrains_Mono'] text-xs font-black uppercase border-[2px] border-black shadow-[2px_2px_0_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all shrink-0 cursor-pointer"
+          aria-label="Tutup foto dokumentasi"
+        >
+          [ ✕ TUTUP (ESC) ]
+        </button>
+      </div>
+
+      <!-- Scrollable Body -->
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
+        <div class="space-y-1">
+          <h3 id="exp-modal-title" class="font-['Archivo_Black'] text-lg sm:text-2xl text-black"></h3>
+          <div id="exp-modal-org" class="font-['Space_Grotesk'] text-sm font-bold text-neutral-700"></div>
+        </div>
+
+        <!-- Full Uncropped Image Preview -->
+        <div class="border-[3px] border-black bg-white p-2 sm:p-3 shadow-[4px_4px_0_#000] flex items-center justify-center min-h-[200px]">
+          <img
+            id="exp-modal-img"
+            src=""
+            alt="Dokumentasi pengalaman ukuran penuh"
+            class="max-h-[55vh] w-auto max-w-full object-contain mx-auto"
+          />
+        </div>
+
+        <p id="exp-modal-caption" class="font-['JetBrains_Mono'] text-xs sm:text-sm font-bold text-black bg-white border-[2px] border-black px-3 py-2 shadow-[2px_2px_0_#000]"></p>
+      </div>
+
+      <!-- Footer -->
+      <div class="bg-white border-t-[3px] border-black px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <span class="font-['JetBrains_Mono'] text-xs text-neutral-600">
+          Klik di luar frame atau tekan <strong class="text-black">ESC</strong> untuk menutup
+        </span>
+        <a
+          id="exp-modal-raw-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 py-1.5 bg-[#FFD23F] hover:bg-black hover:text-[#FFD23F] text-black font-['JetBrains_Mono'] text-xs font-bold uppercase border-[2px] border-black shadow-[2px_2px_0_#000] active:translate-x-0.5 active:translate-y-0.5 transition-all"
+        >
+          Buka Gambar Asli di Tab Baru ↗
+        </a>
+      </div>
+    </div>
+  </div>
 </section>
+
+<script>
+  function setupExpMediaLightbox() {
+    const modal = document.getElementById('exp-lightbox-modal');
+    if (!modal) return;
+
+    const closeBtn = document.getElementById('exp-modal-close');
+    const titleEl = document.getElementById('exp-modal-title');
+    const orgEl = document.getElementById('exp-modal-org');
+    const periodEl = document.getElementById('exp-modal-period');
+    const captionEl = document.getElementById('exp-modal-caption');
+    const imgEl = document.getElementById('exp-modal-img') as HTMLImageElement | null;
+    const rawLinkEl = document.getElementById('exp-modal-raw-link') as HTMLAnchorElement | null;
+
+    function openModal(data: { title: string; org: string; period: string; image: string; caption: string }) {
+      if (titleEl) titleEl.textContent = data.title;
+      if (orgEl) orgEl.textContent = data.org;
+      if (periodEl) periodEl.textContent = data.period;
+      if (captionEl) captionEl.textContent = data.caption;
+      if (imgEl) {
+        imgEl.src = data.image;
+        imgEl.alt = data.caption;
+      }
+      if (rawLinkEl) rawLinkEl.href = data.image;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      if (imgEl) imgEl.src = '';
+    }
+
+    document.querySelectorAll('[data-exp-media-trigger]').forEach((el) => {
+      if ((el as any)._hasExpMediaListener) return;
+      (el as any)._hasExpMediaListener = true;
+
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = el as HTMLElement;
+        openModal({
+          title: target.dataset.expTitle || '',
+          org: target.dataset.expOrg || '',
+          period: target.dataset.expPeriod || '',
+          image: target.dataset.expImage || '',
+          caption: target.dataset.expCaption || '',
+        });
+      });
+
+      el.addEventListener('keydown', (e: Event) => {
+        const keyEvent = e as KeyboardEvent;
+        if (keyEvent.key === 'Enter' || keyEvent.key === ' ') {
+          keyEvent.preventDefault();
+          (el as HTMLElement).click();
+        }
+      });
+    });
+
+    if (!(modal as any)._hasModalListeners) {
+      (modal as any)._hasModalListeners = true;
+      closeBtn?.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupExpMediaLightbox);
+  } else {
+    setupExpMediaLightbox();
+  }
+  document.addEventListener('astro:page-load', setupExpMediaLightbox);
+</script>

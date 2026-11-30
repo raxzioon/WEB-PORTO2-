@@ -53,11 +53,12 @@ export interface ExperienceItem {
   media?: {
     image: string;
     caption: string;
-    aspect?: 'landscape' | 'portrait';
+    objectPosition?: string;
   };
   mediaGallery?: {
     image: string;
     caption: string;
+    objectPosition?: string;
   }[];
   initiatives?: {
     title: string;
@@ -309,7 +310,7 @@ export const siteContent = {
       media: {
         image: '/images/sag-research-assistant.jpg',
         caption: 'Tim Research Assistant (Research Division) — SAG Laboratory Telkom University',
-        aspect: 'portrait',
+        objectPosition: '50% 60%',
       },
     },
     {
@@ -327,10 +328,12 @@ export const siteContent = {
         {
           image: '/images/sag-abdimas-mc.jpg',
           caption: 'Sesi Pembukaan & Pemanduan Acara di SMK Telkom Bandung',
+          objectPosition: '50% 71%',
         },
         {
           image: '/images/sag-abdimas-doc.jpg',
           caption: 'Dokumentasi Bersama Pengurus OSIS/MPK & Tim SAG Laboratory',
+          objectPosition: '50% 53%',
         },
       ],
     },
@@ -347,7 +350,6 @@ export const siteContent = {
       media: {
         image: '/images/sag-practicum-assistant.jpg',
         caption: 'Tim Asisten Praktikum Pengantar Sistem Informasi — SAG Laboratory Telkom University',
-        aspect: 'landscape',
       },
     },
     {
