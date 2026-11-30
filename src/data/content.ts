@@ -373,6 +373,11 @@ export const siteContent = {
         'Mengintegrasikan platform edukasi interaktif Code.org dan modul robotika untuk melatih pemecahan masalah komputasional siswa.',
       ],
       badgeColor: '#FFD23F',
+      media: {
+        image: '/images/hamidah-it-teacher.jpg',
+        caption: 'Kegiatan Mengajar IT di Kelas — Sekolah Hamidah Sampurna',
+        objectPosition: '50% 82%',
+      },
     },
     {
       period: 'Juli 2026 - November 2026',
@@ -384,6 +389,11 @@ export const siteContent = {
         'Memastikan stabilitas dan uptime server konsisten tanpa downtime kritis sepanjang masa jabatan.',
       ],
       badgeColor: '#B3202A',
+      media: {
+        image: '/images/hamidah-handover.jpg',
+        caption: 'Serah Terima Resmi Sistem Web — Hamidah Group',
+        objectPosition: '50% 30%',
+      },
     },
     {
       period: 'Juli 2026 - Oktober 2026',
@@ -394,6 +404,11 @@ export const siteContent = {
         'Berkontribusi dalam proyek riset akademik berfokus pada algoritma Machine Learning dan integrasi teknologi pada Pusat Unggulan Iptek Telkom University.',
       ],
       badgeColor: '#3A5BFF',
+      media: {
+        image: '/images/aicoms-internship.jpg',
+        caption: 'Pengembangan Aplikasi & Riset Laboratorium — PUI-PT AICOMS Telkom University',
+        objectPosition: '50% 22%',
+      },
     },
     {
       period: 'Juli 2026 - Agustus 2026',
@@ -416,6 +431,11 @@ export const siteContent = {
         'Menjalankan operasional gerai harian serta melayani interaksi langsung pelanggan sebagai barista.',
       ],
       badgeColor: '#0A0A0A',
+      media: {
+        image: '/images/rudy-web-dev.jpg',
+        caption: 'Pengembangan Web & Konten Produk Digital — Rudy Project Indonesia',
+        objectPosition: '50% 32%',
+      },
     },
   ] as ExperienceItem[],
 
