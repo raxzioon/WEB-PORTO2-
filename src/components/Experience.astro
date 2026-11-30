@@ -120,21 +120,31 @@ import { siteContent } from '../data/content';
               </div>
             )}
 
-            <!-- Media Attachment (Single Landscape) -->
+            <!-- Media Attachment (Single Landscape or Portrait) -->
             {item.media && (
               <div class="mt-5 pt-4 border-t-[2px] border-black/15">
-                <div class="border-[2px] border-black bg-white p-2.5 shadow-[4px_4px_0_#000] inline-block max-w-lg w-full">
-                  <div class="aspect-[16/9] overflow-hidden bg-neutral-100 border border-black">
+                <div
+                  class={`border-[2px] border-black bg-white p-2.5 shadow-[4px_4px_0_#000] inline-block w-full ${
+                    item.media.aspect === 'portrait' ? 'max-w-xs sm:max-w-sm' : 'max-w-lg'
+                  }`}
+                >
+                  <div
+                    class={`overflow-hidden bg-neutral-100 border border-black ${
+                      item.media.aspect === 'portrait' ? 'aspect-[3/4]' : 'aspect-[16/9]'
+                    }`}
+                  >
                     <img 
                       src={item.media.image} 
                       alt={item.media.caption} 
-                      class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                      class={`w-full h-full object-cover hover:scale-105 transition-transform duration-300 ${
+                        item.media.aspect === 'portrait' ? 'object-bottom' : 'object-center'
+                      }`}
                       loading="eager"
                       decoding="async"
                     />
                   </div>
-                  <div class="font-['JetBrains_Mono'] text-xs font-bold text-neutral-900 pt-2.5 flex items-center gap-2">
-                    <span class="inline-block w-2.5 h-2.5 bg-[#7BE0B3] border border-black shrink-0"></span>
+                  <div class="font-['JetBrains_Mono'] text-xs font-bold text-neutral-900 pt-2.5 flex items-start gap-2">
+                    <span class="inline-block w-2.5 h-2.5 bg-[#7BE0B3] border border-black shrink-0 mt-0.5"></span>
                     <span>{item.media.caption}</span>
                   </div>
                 </div>

@@ -53,6 +53,7 @@ export interface ExperienceItem {
   media?: {
     image: string;
     caption: string;
+    aspect?: 'landscape' | 'portrait';
   };
   mediaGallery?: {
     image: string;
@@ -305,6 +306,11 @@ export const siteContent = {
         'Berkolaborasi erat bersama tim peneliti laboratorium dalam merumuskan solusi komputasional dan mendokumentasikan temuan teknis.',
       ],
       badgeColor: '#3A5BFF',
+      media: {
+        image: '/images/sag-research-assistant.jpg',
+        caption: 'Tim Research Assistant (Research Division) — SAG Laboratory Telkom University',
+        aspect: 'portrait',
+      },
     },
     {
       period: '26 November 2026',
@@ -338,6 +344,11 @@ export const siteContent = {
         'Memberikan asistensi teknis pemecahan masalah secara langsung, evaluasi performa belajar, dan penilaian tugas praktikum mahasiswa.',
       ],
       badgeColor: '#FFD23F',
+      media: {
+        image: '/images/sag-practicum-assistant.jpg',
+        caption: 'Tim Asisten Praktikum Pengantar Sistem Informasi — SAG Laboratory Telkom University',
+        aspect: 'landscape',
+      },
     },
     {
       period: 'Agustus 2026 - Oktober 2026',
