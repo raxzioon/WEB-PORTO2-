@@ -41,13 +41,23 @@ export interface ExperienceItem {
   period: string;
   title: string;
   organization: string;
-  category: 'Akademik & Riset' | 'Pengajaran' | 'Engineering' | 'Operasional' | 'Kepemimpinan & Engineering';
+  category:
+    | 'Akademik & Riset'
+    | 'Pengajaran'
+    | 'Engineering'
+    | 'Operasional'
+    | 'Kepemimpinan & Engineering'
+    | 'Pengabdian Masyarakat';
   highlights: string[];
   badgeColor?: string;
   media?: {
     image: string;
     caption: string;
   };
+  mediaGallery?: {
+    image: string;
+    caption: string;
+  }[];
   initiatives?: {
     title: string;
     url?: string;
@@ -295,6 +305,28 @@ export const siteContent = {
         'Berkolaborasi erat bersama tim peneliti laboratorium dalam merumuskan solusi komputasional dan mendokumentasikan temuan teknis.',
       ],
       badgeColor: '#3A5BFF',
+    },
+    {
+      period: '26 November 2026',
+      title: 'Master of Ceremonies — Pengabdian Masyarakat 2026',
+      organization: 'SAG Laboratory (Research Division), Telkom University · SMK Telkom Bandung',
+      category: 'Pengabdian Masyarakat',
+      highlights: [
+        'Memandu kegiatan Pengabdian Masyarakat yang dinaungi Research Division SAG Laboratory Telkom University bertema "Think, Analyze, Transform: From Understanding Problems to Creating Solutions" bagi pengurus OSIS dan MPK SMK Telkom Bandung.',
+        'Mengatur dinamika ruang kelas dari sesi pembukaan dan ice-breaking interaktif hingga pendampingan peserta saat mengerjakan studi kasus permasalahan organisasi.',
+        'Mendukung penyampaian materi inti pengenalan Business Process Modeling (BPMN), analisis akar masalah (5 Whys), dan optimasi alur kerja AS-IS ke TO-BE.',
+      ],
+      badgeColor: '#FFD23F',
+      mediaGallery: [
+        {
+          image: '/images/sag-abdimas-mc.jpg',
+          caption: 'Sesi Pembukaan & Pemanduan Acara di SMK Telkom Bandung',
+        },
+        {
+          image: '/images/sag-abdimas-doc.jpg',
+          caption: 'Dokumentasi Bersama Pengurus OSIS/MPK & Tim SAG Laboratory',
+        },
+      ],
     },
     {
       period: 'September 2026 - Sekarang',

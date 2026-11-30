@@ -120,7 +120,7 @@ import { siteContent } from '../data/content';
               </div>
             )}
 
-            <!-- Media Attachment -->
+            <!-- Media Attachment (Single Landscape) -->
             {item.media && (
               <div class="mt-5 pt-4 border-t-[2px] border-black/15">
                 <div class="border-[2px] border-black bg-white p-2.5 shadow-[4px_4px_0_#000] inline-block max-w-lg w-full">
@@ -129,13 +129,39 @@ import { siteContent } from '../data/content';
                       src={item.media.image} 
                       alt={item.media.caption} 
                       class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                      loading="lazy"
+                      loading="eager"
+                      decoding="async"
                     />
                   </div>
                   <div class="font-['JetBrains_Mono'] text-xs font-bold text-neutral-900 pt-2.5 flex items-center gap-2">
                     <span class="inline-block w-2.5 h-2.5 bg-[#7BE0B3] border border-black shrink-0"></span>
                     <span>{item.media.caption}</span>
                   </div>
+                </div>
+              </div>
+            )}
+
+            <!-- Media Gallery (Portrait / Multi-Photo Event Docs) -->
+            {item.mediaGallery && item.mediaGallery.length > 0 && (
+              <div class="mt-5 pt-4 border-t-[2px] border-black/15">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
+                  {item.mediaGallery.map((mediaItem) => (
+                    <div class="border-[2px] border-black bg-white p-2.5 shadow-[4px_4px_0_#000] flex flex-col justify-between">
+                      <div class="aspect-[9/16] overflow-hidden bg-neutral-100 border border-black">
+                        <img 
+                          src={mediaItem.image} 
+                          alt={mediaItem.caption} 
+                          class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300"
+                          loading="eager"
+                          decoding="async"
+                        />
+                      </div>
+                      <div class="font-['JetBrains_Mono'] text-[11px] font-bold text-neutral-900 pt-2.5 flex items-start gap-2">
+                        <span class="inline-block w-2.5 h-2.5 bg-[#FFD23F] border border-black shrink-0 mt-0.5"></span>
+                        <span>{mediaItem.caption}</span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
