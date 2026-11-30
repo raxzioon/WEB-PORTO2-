@@ -58,11 +58,19 @@ async function run() {
   // Hero
   await page.screenshot({ path: path.join('screenshots', 'desktop-1440-hero.png') });
 
+  // Proof Strip + Case Studies header
+  await page.evaluate(() => {
+    document.querySelectorAll('.scroll-reveal').forEach((el) => el.classList.add('is-revealed'));
+    document.querySelector('[aria-label="Ringkasan Pencapaian Utama"]')?.scrollIntoView({ block: 'start' });
+  });
+  await new Promise(r => setTimeout(r, 1000));
+  await page.screenshot({ path: path.join('screenshots', 'desktop-1440-proof-strip.png') });
+
   // Case Studies
   const caseStudiesEl = await page.$('#studi-kasus');
   if (caseStudiesEl) {
-    await caseStudiesEl.scrollIntoView();
-    await new Promise(r => setTimeout(r, 200));
+    await page.evaluate(() => document.querySelector('#studi-kasus')?.scrollIntoView({ block: 'start' }));
+    await new Promise(r => setTimeout(r, 300));
     await page.screenshot({ path: path.join('screenshots', 'desktop-1440-case-studies.png') });
   }
 
@@ -85,12 +93,20 @@ async function run() {
     await page.screenshot({ path: path.join('screenshots', 'desktop-1440-experience.png') });
   }
 
-  // Teaching & Skills
+  // Teaching & Research
   const teachEl = await page.$('#riset-mengajar');
   if (teachEl) {
-    await teachEl.scrollIntoView();
-    await new Promise(r => setTimeout(r, 200));
-    await page.screenshot({ path: path.join('screenshots', 'desktop-1440-teaching.png') });
+    await page.evaluate(() => {
+      document.querySelectorAll('.scroll-reveal').forEach((el) => el.classList.add('is-revealed'));
+    });
+    await new Promise(r => setTimeout(r, 400));
+    await teachEl.screenshot({ path: path.join('screenshots', 'desktop-1440-teaching.png') });
+  }
+
+  // Skills
+  const skillsEl = await page.$('#keahlian');
+  if (skillsEl) {
+    await skillsEl.screenshot({ path: path.join('screenshots', 'desktop-1440-skills.png') });
   }
 
   // Certifications

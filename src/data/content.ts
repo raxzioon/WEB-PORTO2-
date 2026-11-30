@@ -1,4 +1,5 @@
 export interface Metric {
+  category: string;
   value: string;
   label: string;
   detail: string;
@@ -56,6 +57,7 @@ export interface ExperienceItem {
 }
 
 export interface TeachingItem {
+  category: string;
   title: string;
   institution: string;
   period: string;
@@ -128,21 +130,25 @@ export const siteContent = {
 
   proofMetrics: [
     {
+      category: 'IMPLEMENTASI PUBLIK',
       value: '4.500+',
       label: 'Warga Terlayani',
       detail: 'Platform digital Desa Denanyar mandiri birokrasi',
     },
     {
+      category: 'PRESTASI KOMPETISI',
       value: 'Juara 1',
       label: 'BizCREATE 2026',
       detail: 'Kompetisi Business Plan TelUGig (Telkom University)',
     },
     {
+      category: 'ASISTENSI AKADEMIK',
       value: '5 Modul',
       label: 'Praktikum Diajar',
       detail: 'Word, Excel, Canva, Power BI & WordPress di SAG Lab',
     },
     {
+      category: 'KREDENSIAL INDUSTRI',
       value: '7+',
       label: 'Sertifikasi Resmi',
       detail: 'Google BI, Google AI, DQLab, Dicoding & Roblox',
@@ -160,7 +166,7 @@ export const siteContent = {
     'MASTER TEACHER ROBLOX STUDIO',
     'ASISTEN PRAKTIKUM SAG LAB TELKOM',
     'MACHINE LEARNING RESEARCHER',
-    'ZERO BOGUS CLAIMS — HASIL NYATA',
+    'FULL-STACK ENGINEER & EDUCATOR',
   ],
 
   caseStudies: [
@@ -370,6 +376,7 @@ export const siteContent = {
 
   teachingAndResearch: [
     {
+      category: 'LABORATORIUM & RISET',
       title: 'Asisten Riset & Praktikum (5 Modul)',
       institution: 'SAG Laboratory — Telkom University',
       period: 'Sep 2026 - Sekarang (Aktif)',
@@ -378,6 +385,7 @@ export const siteContent = {
       tags: ['Research Division', 'Power BI', 'Excel', 'WordPress', 'Mentoring Mahasiswa'],
     },
     {
+      category: 'MENTORING & GAME DEV',
       title: 'Master Teacher Roblox Studio & Lua Scripting',
       institution: 'Ruangguru (Roblox Scholarship Program)',
       period: 'Agt 2026 - Okt 2026 (Selesai)',
@@ -386,6 +394,7 @@ export const siteContent = {
       tags: ['Lua Scripting', 'Game Development 3D', 'STEM Education', 'Algoritma'],
     },
     {
+      category: 'EDUKASI & KURIKULUM',
       title: 'Kurikulum IT Lintas Jenjang (SD & SMP)',
       institution: 'Sekolah Hamidah Sampurna',
       period: 'Jul 2026 - Okt 2026 (Selesai)',
@@ -394,6 +403,7 @@ export const siteContent = {
       tags: ['Code.org', 'Robotika', 'Digital Literacy', 'Desain Kurikulum'],
     },
     {
+      category: 'RISET TERAPAN',
       title: 'Riset Machine Learning Terapan',
       institution: 'PUI-PT AICOMS (Pusat Unggulan Iptek Telkom University)',
       period: 'Jul 2026 - Okt 2026 (Selesai)',
