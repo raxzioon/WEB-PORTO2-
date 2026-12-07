@@ -12,8 +12,9 @@ import { siteContent } from '../data/content';
           counterAttr = { 'data-counter-target': '4500', 'data-counter-suffix': '+', 'data-counter-format': 'id' };
         } else if (metric.value === '5 Modul') {
           counterAttr = { 'data-counter-target': '5', 'data-counter-suffix': ' Modul' };
-        } else if (metric.value === '7+') {
-          counterAttr = { 'data-counter-target': '7', 'data-counter-suffix': '+' };
+        } else if (metric.value === '8+' || metric.value === '7+') {
+          const num = parseInt(metric.value, 10);
+          counterAttr = { 'data-counter-target': String(num), 'data-counter-suffix': '+' };
         }
 
         return (

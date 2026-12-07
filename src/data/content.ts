@@ -89,7 +89,7 @@ export interface CertificationItem {
   issuer: string;
   date: string;
   credentialId?: string;
-  category: 'Cloud & AI' | 'Data & BI' | 'Coding' | 'Edukasi';
+  category: 'Cloud & AI' | 'Data & BI' | 'Coding' | 'Edukasi' | 'Kompetisi';
   verifyNote?: string;
   image?: string;
   verifyUrl?: string;
@@ -151,7 +151,7 @@ export const siteContent = {
       category: 'PRESTASI KOMPETISI',
       value: 'Juara 1',
       label: 'BizCREATE 2026',
-      detail: 'Kompetisi Business Plan TelUGig (Telkom University)',
+      detail: 'Juara 1 BizCREATE Telkom & Semifinalist BPC FEB UI',
     },
     {
       category: 'ASISTENSI AKADEMIK',
@@ -161,9 +161,9 @@ export const siteContent = {
     },
     {
       category: 'KREDENSIAL INDUSTRI',
-      value: '7+',
-      label: 'Sertifikasi Resmi',
-      detail: 'Google BI, Google AI, DQLab, Dicoding & Roblox',
+      value: '8+',
+      label: 'Sertifikasi & Prestasi',
+      detail: 'Google BI, Google AI, DQLab, Dicoding, IDX & UI',
     },
   ] as Metric[],
 
@@ -173,6 +173,7 @@ export const siteContent = {
     'LARAVEL & DOCKER SPECIALIST',
     '4.500+ WARGA DESA TERLAYANI',
     'JUARA 1 BIZCREATE 2026',
+    'SEMIFINALIST BPC FEB UI 2026',
     'REACT & FULL-STACK ECOSYSTEMS',
     'POWER BI & DATA VISUALIZATION',
     'MASTER TEACHER ROBLOX STUDIO',
@@ -566,6 +567,14 @@ export const siteContent = {
       category: 'Data & BI',
       verifyNote: 'Kompetensi: Analisis instrumen pasar modal, mekanisme bursa efek & literasi keuangan formal',
       image: '/images/cert-idx-spm.jpg',
+    },
+    {
+      title: 'Semifinalist — Business Plan Competition (The 21st Management E[x]posed)',
+      issuer: 'MSS FEB UI (Universitas Indonesia)',
+      date: '2026',
+      category: 'Kompetisi',
+      verifyNote: 'Capaian: Semifinalis kompetisi rencana bisnis tingkat nasional oleh Management Student Society FEB UI',
+      image: '/images/cert-bpc-ui.jpg',
     },
   ] as CertificationItem[],
 
