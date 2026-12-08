@@ -381,6 +381,11 @@ export const siteContent = {
         'Merancang aktivitas pembelajaran interaktif berbasis proyek guna menumbuhkan kemampuan computational thinking sejak dini.',
       ],
       badgeColor: '#FFD23F',
+      media: {
+        image: '/images/ruangguru-roblox-mentor.jpg',
+        caption: 'Sesi Mentoring & Panduan LMS Roblox Studio — Ruangguru x Roblox Scholarship Program',
+        objectPosition: '50% 60%',
+      },
     },
     {
       period: 'Juli 2026 - Oktober 2026',
@@ -439,6 +444,11 @@ export const siteContent = {
         'Mengembangkan sistem mandiri Surat Menyurat Online dan dashboard visualisasi demografi real-time.',
       ],
       badgeColor: '#B3202A',
+      media: {
+        image: '/images/denanyar-hero.jpg',
+        caption: 'Portal Layanan Publik Resmi Desa Denanyar — denanyar-tangen.desa.id',
+        objectPosition: '0% 50%',
+      },
     },
     {
       period: 'Januari 2023 - Juni 2023',
