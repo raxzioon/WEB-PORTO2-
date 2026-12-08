@@ -170,6 +170,7 @@ export const siteContent = {
 
   ticker: [
     'IT DEV DIRECTOR SRE TELKOM',
+    'IT HELPDESK SYSTEM LARAVEL 13',
     'SISTEM SURAT MENYURAT ONLINE',
     'LARAVEL & DOCKER SPECIALIST',
     '4.500+ WARGA DESA TERLAYANI',
@@ -252,6 +253,35 @@ export const siteContent = {
         victoryPhoto: '/images/telugig-juara-1.jpg',
         pitchPhoto: '/images/telugig-pitch.jpg',
         logo: '/images/bizcreate-logo.jpg',
+      },
+    },
+    {
+      id: 'it-helpdesk-system',
+      badge: 'PROYEK #03 — TUGAS AKHIR PENGEMBANGAN APLIKASI WEBSITE',
+      title: 'IT Helpdesk System — Tugas Akhir Pengembangan Aplikasi Website',
+      subtitle: 'Portal Pelaporan Kendala IT Terpusat, Knowledge Base Mandiri, Inventaris Aset PC & RESTful API',
+      role: 'Full-Stack Web Developer (Laravel 13 & Sanctum API)',
+      period: 'Desember 2026',
+      client: 'Tugas Akhir Mata Kuliah Pengembangan Aplikasi Website (Telkom University)',
+      targetAudience: 'Karyawan / Pengguna Internal, Teknisi IT, & Administrator Sistem',
+      problem: 'Pelaporan kendala IT di lingkungan organisasi kerap tersebar tanpa nomor tiket standar, panduan solusi mandiri, maupun keterkaitan dengan kode perangkat PC yang bermasalah. Pengguna membutuhkan portal satu pintu untuk mencari solusi cepat sebelum melapor, sementara admin memerlukan panel manajemen data dan API yang terstruktur.',
+      whatAdzkaBuilt: [
+        'Membangun form pengajuan tiket kendala IT berbasis Laravel 13 dengan nomor tiket otomatis (TKT-YYYYMM-XXXX), pilihan prioritas, serta auto-fill parameter kategori (?kategori=) dan aset (?aset=).',
+        'Mengembangkan modul Knowledge Base mandiri (/knowledge-base) lengkap dengan pencarian judul (search), filter kategori, panduan langkah perbaikan, dan tombol eskalasi pembuatan tiket.',
+        'Membuat direktori Teknisi IT beserta status ketersediaan (Tersedia, Sibuk, Libur) serta tabel Inventaris Aset PC per departemen (Baik, Perlu Servis, Rusak) dengan fitur lapor cepat per perangkat.',
+        'Mengimplementasikan autentikasi berbasis role (auth & role:admin), pembatasan percobaan login (throttle:20,1), 4 modul CRUD Admin (/admin/kategori, /artikel, /teknisi, /aset), dan RESTful API Laravel Sanctum (/api/kategori, /api/knowledge-base, /api/user).',
+      ],
+      techStack: ['Laravel 13', 'PHP', 'Blade & Tailwind CSS', 'Laravel Sanctum', 'RESTful API', 'SQL Database', 'Vercel'],
+      results: [
+        'Pengajuan tiket terstandar dengan kode unik otomatis TKT-YYYYMM-XXXX dan keterkaitan langsung ke inventaris PC.',
+        'Tautan lintas modul aktif: pembuatan tiket bisa langsung membawa konteks kategori maupun kode aset dari halaman terkait.',
+        'Akses pengguna dan admin dipisahkan lewat middleware role:admin, rate limiter login, serta autentikasi Laravel Sanctum.',
+        'Tersedia endpoint RESTful API JSON untuk kategori dan Knowledge Base serta sudah live ter-deploy di Vercel.',
+      ],
+      ctaLabel: 'Buka Aplikasi IT Helpdesk Live',
+      ctaUrl: 'https://helpdesk-it-gacor.vercel.app/',
+      visualAssets: {
+        hero: '/images/it-helpdesk-hero.jpg',
       },
     },
   ] as CaseStudy[],
