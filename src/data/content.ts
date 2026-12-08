@@ -47,7 +47,8 @@ export interface ExperienceItem {
     | 'Engineering'
     | 'Operasional'
     | 'Kepemimpinan & Engineering'
-    | 'Pengabdian Masyarakat';
+    | 'Pengabdian Masyarakat'
+    | 'Organisasi Mahasiswa';
   highlights: string[];
   badgeColor?: string;
   media?: {
@@ -351,6 +352,23 @@ export const siteContent = {
       media: {
         image: '/images/sag-practicum-assistant.jpg',
         caption: 'Tim Asisten Praktikum Pengantar Sistem Informasi — SAG Laboratory Telkom University',
+      },
+    },
+    {
+      period: 'November 2026 - Sekarang',
+      title: 'Active Member — Himpunan Mahasiswa Sistem Informasi (HMSI)',
+      organization: 'HMSI Telkom University',
+      category: 'Organisasi Mahasiswa',
+      highlights: [
+        'Resmi dilantik sebagai Anggota Aktif Himpunan Mahasiswa Sistem Informasi (HMSI) Telkom University setelah menyelesaikan rangkaian program kaderisasi dan regenerasi organisasi.',
+        'Menuntaskan pembekalan terstruktur mengenai tata kelola organisasi mahasiswa, kerja sama tim, kepemimpinan dasar, dan budaya akademik Sistem Informasi.',
+        'Berpartisipasi aktif dalam inisiatif himpunan, diskusi berbagi pengetahuan, lokakarya jurusan, serta kolaborasi lintas angkatan.',
+      ],
+      badgeColor: '#3A5BFF',
+      media: {
+        image: '/images/hmsi-member.jpg',
+        caption: 'Pelantikan Resmi Anggota Himpunan Mahasiswa Sistem Informasi (HMSI) Telkom University',
+        objectPosition: '50% 42%',
       },
     },
     {
