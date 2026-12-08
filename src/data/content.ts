@@ -236,8 +236,11 @@ export const siteContent = {
         'Menerapkan skema "Zero-Fee Policy" bagi mahasiswa: mahasiswa menerima 100% dari bayaran proyek tanpa potongan komisi sama sekali.',
         'Mendesain model pendapatan B2B via 15% Client Success Fee kepada UMKM sebagai biaya jaminan kualitas dan koordinasi proyek.',
         'Mengonsep arsitektur sistem Escrow / Mandatory DP untuk melindungi kedua pihak dari wanprestasi pembayaran.',
+        'Membangun web prototype interaktif (tel-u-gig.vercel.app) dengan mode Mahasiswa & Klien, fitur Bursa Aktif, jalur Beginner Lane, serta tampilan Alur Escrow (DP 50% Wajib).',
       ],
-      techStack: ['Product Strategy', 'Market Validation', 'Escrow System Design', 'Fintech Model', 'B2B Workflow'],
+      techStack: ['Product Strategy', 'Market Validation', 'Escrow System Design', 'Fintech Model', 'B2B Workflow', 'Web Prototype', 'Vercel'],
+      ctaLabel: 'Buka Prototype TelUGig',
+      ctaUrl: 'https://tel-u-gig.vercel.app/',
       businessModel: {
         studentFee: '0% Komisi (Mahasiswa terima 100% utuh)',
         clientFee: '15% Client Success Fee (Dibayar UMKM)',
@@ -248,8 +251,10 @@ export const siteContent = {
         'Meraih Juara 1 Business Plan Competition BizCREATE 2026 (FKS Telkom University).',
         'Validasi model bisnis yang berkelanjutan dan adil bagi ekosistem talenta muda.',
         'Rancangan finansial dan alur escrow diakui dewan juri sebagai solusi konkret nyata.',
+        'Menyajikan web prototype aktif di tel-u-gig.vercel.app yang mendemonstrasikan alur mahasiswa pemula dan proteksi anggaran UMKM.',
       ],
       visualAssets: {
+        hero: '/images/telugig-prototype.jpg',
         victoryPhoto: '/images/telugig-juara-1.jpg',
         pitchPhoto: '/images/telugig-pitch.jpg',
         logo: '/images/bizcreate-logo.jpg',
