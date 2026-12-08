@@ -1,6 +1,6 @@
 ---
 import { siteContent } from '../data/content';
-const [desa, telugig, helpdesk] = siteContent.caseStudies;
+const [desa, telugig, helpdesk, soiloap] = siteContent.caseStudies;
 ---
 
 <section id="studi-kasus" class="border-b-[3px] border-black bg-[#F4F0E6] py-14 md:py-20 lg:py-24 overflow-hidden">
@@ -15,7 +15,7 @@ const [desa, telugig, helpdesk] = siteContent.caseStudies;
         Sistem Nyata. Teruji di Lapangan & Produksi.
       </h2>
       <p class="font-['Space_Grotesk'] text-sm sm:text-base md:text-lg text-neutral-800 max-w-3xl">
-        Tiga studi kasus pilihan: sistem operasional pemerintahan desa yang melayani ribuan warga, rancangan bisnis freelance Juara 1 kompetisi universitas, serta portal IT Helpdesk System berbasis Laravel 13 sebagai Tugas Akhir Pengembangan Aplikasi Website.
+        Empat studi kasus pilihan: sistem operasional pemerintahan desa yang melayani ribuan warga, rancangan bisnis freelance Juara 1 BizCREATE beserta prototype-nya, portal IT Helpdesk System berbasis Laravel 13 (Tugas Akhir Pengembangan Aplikasi Website), serta model ekonomi sirkular SoilOAP (Semifinalist National Business Plan UNTIDAR).
       </p>
     </div>
 
@@ -890,6 +890,292 @@ const [desa, telugig, helpdesk] = siteContent.caseStudies;
             <span>{helpdesk.ctaLabel}</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- ========================================================================= -->
+    <!-- CASE STUDY 4: SOILOAP — ECO-CIRCULAR BUSINESS & PROTOTYPE (UNTIDAR)      -->
+    <!-- ========================================================================= -->
+    <article class="scroll-reveal bg-white border-[3px] border-black shadow-[6px_6px_0_#000] sm:shadow-[8px_8px_0_#000] overflow-hidden">
+      
+      <!-- Top Title Bar -->
+      <div class="bg-[#7BE0B3] text-black border-b-[3px] border-black px-4 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 bg-black text-[#7BE0B3] font-['JetBrains_Mono'] text-[10px] sm:text-xs font-black uppercase tracking-wider">
+            {soiloap.badge}
+          </span>
+          <span class="font-['JetBrains_Mono'] text-[10px] sm:text-xs font-bold text-black uppercase">
+            {soiloap.period}
+          </span>
+        </div>
+        <div class="font-['JetBrains_Mono'] text-[10px] sm:text-xs font-bold uppercase text-black bg-white px-2.5 py-1 border-[2px] border-black shadow-[2px_2px_0_#000] self-start sm:self-auto">
+          Peran: {soiloap.role}
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 lg:p-8 space-y-8">
+        
+        <!-- Header Info -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-8 space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#7BE0B3] border-[2px] border-black font-['JetBrains_Mono'] text-xs font-black text-black uppercase shadow-[2px_2px_0_#000]">
+              <span>🏅</span> SEMIFINALIST NATIONAL BUSINESS PLAN COMPETITION — UNTIDAR 2026
+            </div>
+            <h3 class="font-['Archivo_Black'] text-xl sm:text-2xl md:text-3xl lg:text-4xl text-black leading-snug pt-1">
+              {soiloap.title}
+            </h3>
+            <p class="font-['Space_Grotesk'] text-sm sm:text-base md:text-lg font-medium text-neutral-800">
+              {soiloap.subtitle}
+            </p>
+          </div>
+          <div class="lg:col-span-4 bg-[#F4F0E6] border-[2px] border-black p-3.5 space-y-2">
+            <div class="font-['JetBrains_Mono'] text-[11px] font-bold text-neutral-600 uppercase">Ajang Kompetisi Nasional:</div>
+            <div class="font-['Space_Grotesk'] text-xs sm:text-sm font-bold text-black">
+              {soiloap.client}
+            </div>
+            <div class="font-['JetBrains_Mono'] text-[11px] text-neutral-700 pt-1 border-t border-black/20">
+              Penyelenggara: <span class="font-bold text-[#B3202A]">Fisipreneur Universitas Tidar (Warsa Budaya)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Problem vs Solution Breakdown -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
+          
+          <!-- Problem Box -->
+          <div class="border-[3px] border-black bg-[#FFF7F7] p-5 space-y-3">
+            <div class="inline-block px-2.5 py-0.5 bg-[#B3202A] text-white font-['JetBrains_Mono'] text-xs font-bold uppercase tracking-wider">
+              PROBLEMATIKA LIMBAH & EKONOMI
+            </div>
+            <p class="font-['Space_Grotesk'] text-xs sm:text-sm md:text-base text-neutral-800 leading-relaxed">
+              {soiloap.problem}
+            </p>
+            <div class="pt-1 font-['JetBrains_Mono'] text-xs text-[#B3202A] font-semibold">
+              Celah Pasar: Menjembatani limbah jelantah UMKM menuju kebutuhan sabun dapur higienis & ekonomis.
+            </div>
+          </div>
+
+          <!-- Solution Box -->
+          <div class="border-[3px] border-black bg-[#F8FFF9] p-5 space-y-3">
+            <div class="inline-block px-2.5 py-0.5 bg-black text-[#7BE0B3] font-['JetBrains_Mono'] text-xs font-bold uppercase tracking-wider">
+              ARSITEKTUR & IMPLEMENTASI SIRKULAR
+            </div>
+            <ul class="space-y-2 font-['Space_Grotesk'] text-xs sm:text-sm md:text-base text-neutral-800">
+              {soiloap.whatAdzkaBuilt.map((item) => (
+                <li class="flex items-start gap-2">
+                  <span class="inline-block w-1.5 h-1.5 bg-black mt-2 shrink-0"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Circular Value Chain Metrics Box -->
+        {soiloap.circularModel && (
+          <div class="border-[3px] border-black bg-[#F4F0E6] p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="font-['JetBrains_Mono'] text-xs font-bold text-black uppercase tracking-wider flex items-center gap-2">
+                <span class="w-2.5 h-2.5 bg-[#7BE0B3] border border-black inline-block"></span>
+                MODEL EKONOMI SIRKULAR & KELAYAKAN FINANSIAL (CLOSED-LOOP):
+              </span>
+              <span class="font-['JetBrains_Mono'] text-[11px] font-bold text-[#3A5BFF] uppercase">
+                Validasi Proposal 40 Halaman
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="bg-white border-[2px] border-black p-3 shadow-[2px_2px_0_#000]">
+                <div class="font-['JetBrains_Mono'] text-[11px] font-bold text-neutral-500 uppercase">Kemitraan Hulu (UMKM)</div>
+                <div class="font-['Space_Grotesk'] text-xs sm:text-sm font-black text-black mt-1">{soiloap.circularModel.buybackPrice}</div>
+              </div>
+              <div class="bg-white border-[2px] border-black p-3 shadow-[2px_2px_0_#000]">
+                <div class="font-['JetBrains_Mono'] text-[11px] font-bold text-neutral-500 uppercase">Rendemen & Standar SNI</div>
+                <div class="font-['Space_Grotesk'] text-xs sm:text-sm font-black text-[#3A5BFF] mt-1">{soiloap.circularModel.conversionRatio}</div>
+              </div>
+              <div class="bg-white border-[2px] border-black p-3 shadow-[2px_2px_0_#000]">
+                <div class="font-['JetBrains_Mono'] text-[11px] font-bold text-neutral-500 uppercase">Harga Hilir & Refill</div>
+                <div class="font-['Space_Grotesk'] text-xs sm:text-sm font-black text-black mt-1">{soiloap.circularModel.retailPrice}</div>
+              </div>
+              <div class="bg-white border-[2px] border-black p-3 shadow-[2px_2px_0_#000]">
+                <div class="font-['JetBrains_Mono'] text-[11px] font-bold text-neutral-500 uppercase">BEP & Payback Period</div>
+                <div class="font-['Space_Grotesk'] text-xs sm:text-sm font-black text-[#B3202A] mt-1">{soiloap.circularModel.breakEven}</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <!-- Tech Stack & Kompetensi Badges -->
+        <div class="border-t-[2px] border-black pt-5">
+          <span class="font-['JetBrains_Mono'] text-xs font-bold uppercase text-neutral-600 block mb-2.5">
+            KOMPETENSI & TEKNOLOGI PROTOTYPE:
+          </span>
+          <div class="flex flex-wrap gap-2">
+            {soiloap.techStack.map((tech) => (
+              <span class="font-['JetBrains_Mono'] text-xs sm:text-sm font-bold px-3 py-1 bg-white border-[2px] border-black shadow-[2px_2px_0_#000] text-black hover:bg-[#7BE0B3] transition-colors">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <!-- Interactive Web Prototype Showcase (soil-oap.vercel.app) -->
+        {soiloap.visualAssets.hero && (
+          <div id="soiloap-showcase" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-[2px] border-black pb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 bg-[#7BE0B3] border border-black inline-block"></span>
+                <span class="font-['JetBrains_Mono'] text-xs sm:text-sm font-bold uppercase tracking-wider text-black">
+                  WEB SHOWCASE INTERAKTIF:
+                </span>
+              </div>
+              <span class="font-['JetBrains_Mono'] text-[11px] text-neutral-600">
+                Live Deployment • soil-oap.vercel.app
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              
+              <!-- Desktop Prototype Mockup (7 cols) -->
+              <div class="lg:col-span-7 border-[3px] border-black bg-black p-2 shadow-[4px_4px_0_#000] flex flex-col justify-between">
+                <div>
+                  <div class="bg-[#0A0A0A] text-white px-3 py-1.5 font-['JetBrains_Mono'] text-[10px] sm:text-[11px] flex items-center justify-between border-b border-white/20 gap-2">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#B3202A] inline-block shrink-0"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#FFD23F] inline-block shrink-0"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#7BE0B3] inline-block shrink-0"></span>
+                      <span class="ml-2 font-bold text-neutral-300 truncate">soil-oap.vercel.app</span>
+                    </div>
+                    <a
+                      href={soiloap.ctaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 px-2 py-0.5 bg-[#7BE0B3] text-black font-black text-[10px] uppercase hover:bg-white transition-colors shrink-0 whitespace-nowrap"
+                    >
+                      <span>Live Website ↗</span>
+                    </a>
+                  </div>
+                  <a
+                    href={soiloap.ctaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="block relative bg-white border border-white/20 mt-1.5 group cursor-pointer"
+                    title="Buka Website SoilOAP di tab baru"
+                  >
+                    <img
+                      src={soiloap.visualAssets.hero}
+                      alt="Tampilan live web prototype SoilOAP sabun cuci piring & dapur sirkular"
+                      class="w-full h-auto object-cover group-hover:opacity-95 transition-opacity"
+                      loading="lazy"
+                    />
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <span class="bg-[#7BE0B3] text-black font-['JetBrains_Mono'] text-xs font-bold px-3 py-1.5 border-[2px] border-black shadow-[3px_3px_0_#000]">
+                        Klik untuk Buka Website SoilOAP ↗
+                      </span>
+                    </div>
+                  </a>
+                </div>
+                <div class="pt-2 px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1 font-['JetBrains_Mono'] text-[11px] text-white/90">
+                  <span>Portal SoilOAP: Alur Pemurnian, Kemitraan UMKM, Produk & Dampak Sirkular.</span>
+                  <a
+                    href={soiloap.ctaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-[#7BE0B3] hover:underline font-bold shrink-0"
+                  >
+                    Buka soil-oap.vercel.app ↗
+                  </a>
+                </div>
+              </div>
+
+              <!-- 3 Key Pillar Cards (5 cols) -->
+              <div class="lg:col-span-5 grid grid-cols-1 gap-3">
+                
+                <div class="border-[2px] border-black bg-[#F4F0E6] p-3.5 space-y-1 shadow-[3px_3px_0_#000]">
+                  <div class="flex items-center justify-between gap-2 font-['JetBrains_Mono'] text-xs font-bold">
+                    <span class="text-[#3A5BFF] uppercase">Pilar 01: Kemitraan Hulu UMKM</span>
+                    <span class="bg-white px-1.5 py-0.5 border border-black text-[10px] shrink-0 whitespace-nowrap">Rp4.500/L Cash</span>
+                  </div>
+                  <p class="font-['Space_Grotesk'] text-xs text-neutral-800">
+                    Pembelian minyak jelantah UMKM kuliner Bojongsoang–Dayeuhkolot disertai jemput gratis mingguan, pinjaman jeriken 20L, & bonus 1 botol tiap 15L setoran.
+                  </p>
+                </div>
+
+                <div class="border-[2px] border-black bg-white p-3.5 space-y-1 shadow-[3px_3px_0_#000]">
+                  <div class="flex items-center justify-between gap-2 font-['JetBrains_Mono'] text-xs font-bold">
+                    <span class="text-[#B3202A] uppercase">Pilar 02: Pemurnian 8 Tahap</span>
+                    <span class="bg-[#FFD23F] px-1.5 py-0.5 border border-black text-[10px] shrink-0 whitespace-nowrap">pH 8,5–9,5</span>
+                  </div>
+                  <p class="font-['Space_Grotesk'] text-xs text-neutral-800">
+                    Saringan mesh 100, adsorpsi arang aktif 3% penghilang bau tengik, & saponifikasi KOH menghasilkan sabun aroma jeruk nipis (1 L → 8 botol 500 mL).
+                  </p>
+                </div>
+
+                <div class="border-[2px] border-black bg-[#F4F0E6] p-3.5 space-y-1 shadow-[3px_3px_0_#000]">
+                  <div class="flex items-center justify-between gap-2 font-['JetBrains_Mono'] text-xs font-bold">
+                    <span class="text-black uppercase">Pilar 03: Unit Economics & Varian</span>
+                    <span class="bg-[#7BE0B3] px-1.5 py-0.5 border border-black text-[10px] shrink-0 whitespace-nowrap">BEP 437 Unit</span>
+                  </div>
+                  <p class="font-['Space_Grotesk'] text-xs text-neutral-800">
+                    4 SKU (Reguler Rp10rb, Paket 3 Rp27rb, Jeriken 5L Rp80rb, Refill Rp8rb), HPP Rp5.500, laba bersih Thn 1 Rp35,35 jt & ROI CAPEX 5,1 bulan.
+                  </p>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        )}
+
+        <!-- Results Strip -->
+        <div class="bg-[#F4F0E6] border-[3px] border-black p-5 space-y-3">
+          <div class="font-['JetBrains_Mono'] text-xs font-bold text-black uppercase tracking-wider flex items-center gap-2">
+            <span class="w-2.5 h-2.5 bg-[#7BE0B3] border border-black inline-block"></span>
+            CAPAIAN KOMPETISI & DAMPAK PROYEKSI:
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {soiloap.results.map((res, rIdx) => (
+              <div class="bg-white border-[2px] border-black p-3 shadow-[2px_2px_0_#000]">
+                <div class="font-['JetBrains_Mono'] text-xs font-black text-[#3A5BFF] mb-1">
+                  [0{rIdx + 1}]
+                </div>
+                <p class="font-['Space_Grotesk'] text-xs font-semibold text-black">
+                  {res}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- National Semifinal Verification & Live Site CTA Banner -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 sm:p-5 bg-[#7BE0B3] border-[3px] border-black shadow-[4px_4px_0_#000]">
+          <div class="space-y-1 text-center sm:text-left">
+            <div class="font-['Archivo_Black'] text-sm sm:text-base md:text-lg text-black uppercase">
+              Semifinalis Nasional Business Plan Competition — UNTIDAR
+            </div>
+            <div class="font-['Space_Grotesk'] text-xs sm:text-sm text-black font-medium flex flex-wrap items-center justify-center sm:justify-start gap-1">
+              <span>Fisipreneur 2026 (Universitas Tidar)</span>
+              <span>·</span>
+              <code class="font-['JetBrains_Mono'] font-bold text-[11px] sm:text-xs bg-white px-1.5 py-0.5 border border-black text-black">soil-oap.vercel.app</code>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2.5 shrink-0">
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-black text-[#7BE0B3] font-['JetBrains_Mono'] text-xs sm:text-sm font-bold uppercase tracking-wider border-[2px] border-black shadow-[3px_3px_0_#fff]">
+              <span>🏅 SEMIFINALIST UNTIDAR 2026</span>
+            </div>
+            {soiloap.ctaUrl && (
+              <a
+                href={soiloap.ctaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-[#3A5BFF] hover:text-white text-black font-['JetBrains_Mono'] text-xs sm:text-sm font-bold uppercase tracking-wider border-[2px] border-black shadow-[3px_3px_0_#000] transition-colors"
+              >
+                <span>{soiloap.ctaLabel} ↗</span>
+              </a>
+            )}
+          </div>
         </div>
 
       </div>

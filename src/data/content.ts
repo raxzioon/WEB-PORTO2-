@@ -24,6 +24,12 @@ export interface CaseStudy {
     security: string;
     targetMarket: string;
   };
+  circularModel?: {
+    buybackPrice: string;
+    conversionRatio: string;
+    retailPrice: string;
+    breakEven: string;
+  };
   visualAssets: {
     hero?: string;
     logo?: string;
@@ -152,7 +158,7 @@ export const siteContent = {
       category: 'PRESTASI KOMPETISI',
       value: 'Juara 1',
       label: 'BizCREATE 2026',
-      detail: 'Juara 1 BizCREATE Telkom & Semifinalist BPC FEB UI',
+      detail: 'Juara 1 BizCREATE Telkom, Semifinalist BPC FEB UI & UNTIDAR',
     },
     {
       category: 'ASISTENSI AKADEMIK',
@@ -176,6 +182,8 @@ export const siteContent = {
     '4.500+ WARGA DESA TERLAYANI',
     'JUARA 1 BIZCREATE 2026',
     'SEMIFINALIST BPC FEB UI 2026',
+    'SEMIFINALIST BPC FISIPRENEUR UNTIDAR 2026',
+    'SOILOAP CIRCULAR ECONOMY',
     'REACT & FULL-STACK ECOSYSTEMS',
     'POWER BI & DATA VISUALIZATION',
     'MASTER TEACHER ROBLOX STUDIO',
@@ -287,6 +295,41 @@ export const siteContent = {
       ctaUrl: 'https://helpdesk-it-gacor.vercel.app/',
       visualAssets: {
         hero: '/images/it-helpdesk-hero.jpg',
+      },
+    },
+    {
+      id: 'soiloap',
+      badge: 'PROYEK #04 — ECO-CIRCULAR BUSINESS & PROTOTYPE',
+      title: 'SoilOAP — Sabun Cuci Piring & Dapur Sirkular',
+      subtitle: 'Ekonomi Sirkular Konversi Minyak Jelantah Melalui Skema Kemitraan Inklusif dengan UMKM Kuliner',
+      role: 'Ketua Tim & Business/Product Strategist (Telkom University)',
+      period: 'November 2026',
+      client: 'National Business Plan Competition Fisipreneur 2026 — Universitas Tidar (UNTIDAR)',
+      targetAudience: 'UMKM Kuliner (Bojongsoang, Dayeuhkolot, Baleendah) & Rumah Tangga',
+      problem: 'Observasi lapangan pada 30 UMKM kuliner di sepanjang kawasan Bojongsoang & Dayeuhkolot menunjukkan tiap warung menghasilkan rata-rata 8–15 liter minyak jelantah per bulan, namun kerap dibuang ke drainase atau bergantung pada pengepul informal yang harganya fluktuatif. Di saat bersamaan, warung makan dan rumah tangga harus mengeluarkan biaya rutin Rp13.000–Rp20.000 per 500 mL untuk sabun cuci piring komersial.',
+      whatAdzkaBuilt: [
+        'Memimpin tim Telkom University menyusun proposal bisnis ekonomi sirkular hingga lolos tahap Semifinal Nasional Business Plan Competition Fisipreneur 2026 (UNTIDAR).',
+        'Merancang skema kemitraan hulu inklusif: pembelian tunai jelantah Rp4.500/liter disertai penjemputan terjadwal gratis, peminjaman jeriken bersih 20L, pencatatan transaksi digital, dan bonus 1 botol sabun tiap 15 liter setoran.',
+        'Menetapkan alur pemurnian 8 tahap (mesh 100, adsorpsi arang aktif 3%, saponifikasi KOH) guna menghasilkan sabun cair standar SNI (pH 8,5–9,5) beraroma ekstrak jeruk nipis dengan rendemen 1 L jelantah → 4 L sabun (8 botol 500 mL).',
+        'Membangun web prototype aktif (soil-oap.vercel.app) yang memvisualisasikan masalah limbah, proses pemurnian, perbandingan produk, skema kemitraan UMKM, dampak lingkungan, serta pemesanan WhatsApp.',
+      ],
+      techStack: ['Circular Economy', 'Unit Economics', 'Business Model Canvas', 'UMKM Supply Chain', 'Web Prototype', 'Vercel'],
+      circularModel: {
+        buybackPrice: 'Rp4.500/L Cash (Jemput gratis & bonus 1 botol/15 L)',
+        conversionRatio: '1 L Jelantah → 8 Botol 500 mL (pH 8,5–9,5 SNI)',
+        retailPrice: 'Rp8.000 – Rp10.000 / 500 mL (Hemat hingga 30%)',
+        breakEven: 'BEP 437 unit/bln · Payback CAPEX 5,1 bulan',
+      },
+      results: [
+        'Lolos sebagai Semifinalist National Business Plan Competition Fisipreneur 2026 — Universitas Tidar (UNTIDAR).',
+        'Proyeksi Tahun 1 menargetkan 25 mitra UMKM dan mengalihkan minimal 1.800 liter minyak jelantah per tahun dari drainase.',
+        'Struktur biaya ramping: HPP Rp5.500/500 mL, harga rata-rata tertimbang Rp9.000 (margin kotor 38,9%), dan laba bersih Tahun 1 Rp35,35 juta.',
+        'Menghadirkan web showcase interaktif di soil-oap.vercel.app untuk edukasi proses kimia dan akuisisi mitra UMKM kuliner.',
+      ],
+      ctaLabel: 'Buka Website SoilOAP Live',
+      ctaUrl: 'https://soil-oap.vercel.app/',
+      visualAssets: {
+        hero: '/images/soiloap-prototype.jpg',
       },
     },
   ] as CaseStudy[],
