@@ -1,0 +1,501 @@
+---
+import type { CaseStudy } from '../data/content';
+import { PROJECT_ACCENT_STYLES } from '../data/projectThemes';
+
+interface Props {
+  projects: CaseStudy[];
+}
+
+const { projects } = Astro.props;
+
+const projectMetaList = projects.map((p, idx) => ({
+  id: p.id,
+  index: idx,
+  numberLabel: p.numberLabel,
+  badge: p.badge,
+  period: p.period,
+  title: p.title,
+  accentTheme: p.accentTheme,
+  domain: p.domain,
+  ctaLabel: p.ctaLabel || 'Kunjungi Website Resmi',
+  ctaUrl: p.ctaUrl || '#',
+}));
+---
+
+<div
+  id="project-detail-modal"
+  class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 md:p-6"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="pm-modal-title"
+  aria-hidden="true"
+>
+  <!-- Dark Backdrop -->
+  <div
+    id="pm-backdrop"
+    class="absolute inset-0 bg-black/80 backdrop-blur-[2px]"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Dialog Container (Mobile bottom sheet / Desktop centered card-to-modal morph target) -->
+  <div
+    id="pm-dialog"
+    class="relative z-10 w-full sm:max-w-5xl h-[92dvh] sm:h-auto sm:max-h-[92vh] bg-[var(--color-canvas)] border-t-[4px] sm:border-[4px] border-[var(--color-ink)] shadow-[0_-6px_0_var(--color-ink)] sm:shadow-[10px_10px_0_var(--color-ink)] flex flex-col overflow-hidden"
+  >
+    <!-- Top Accent Bar -->
+    <div
+      id="pm-topbar"
+      class="bg-[var(--color-highlight)] text-[var(--color-ink)] border-b-[3px] border-[var(--color-ink)] px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shrink-0"
+    >
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
+        <span
+          id="pm-top-badge"
+          class="px-2.5 py-0.5 bg-[var(--color-ink)] text-white font-['JetBrains_Mono'] text-[10px] sm:text-xs font-black uppercase tracking-wider truncate max-w-full"
+        ></span>
+        <span
+          id="pm-top-period"
+          class="font-['JetBrains_Mono'] text-[10px] sm:text-xs font-bold uppercase hidden sm:inline"
+        ></span>
+      </div>
+
+      <button
+        id="pm-close-btn"
+        type="button"
+        class="px-3 py-1 bg-[var(--color-canvas-card)] hover:bg-[var(--color-telkom)] hover:text-white text-[var(--color-ink)] font-['JetBrains_Mono'] text-xs font-black uppercase border-[2px] border-[var(--color-ink)] shadow-[2px_2px_0_var(--color-ink)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-blue)]"
+        aria-label="Tutup jendela detail proyek"
+      >
+        [ ✕ TUTUP (ESC) ]
+      </button>
+    </div>
+
+    <!-- Mobile Sheet Visual Handle -->
+    <div
+      class="sm:hidden flex justify-center py-1.5 bg-[var(--color-canvas)] border-b border-[var(--color-ink)]/15 shrink-0"
+      aria-hidden="true"
+    >
+      <span class="w-10 h-1 bg-[var(--color-ink)]/40 rounded-full"></span>
+    </div>
+
+    <!-- Scrollable Modal Body -->
+    <div
+      id="pm-scroll-body"
+      class="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 lg:p-8 bg-[var(--color-canvas-card)]"
+    >
+      <div id="pm-body-content" class="space-y-6 sm:space-y-7"></div>
+    </div>
+
+    <!-- Sticky Footer: Prev / Counter / CTA / Next -->
+    <div
+      id="pm-footer"
+      class="bg-[var(--color-canvas)] border-t-[3px] border-[var(--color-ink)] px-3 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-3 shrink-0"
+    >
+      <button
+        id="pm-prev-btn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 bg-[var(--color-canvas-card)] hover:bg-[var(--color-ink)] hover:text-white text-[var(--color-ink)] font-['JetBrains_Mono'] text-[11px] sm:text-xs font-bold uppercase border-[2px] border-[var(--color-ink)] shadow-[2px_2px_0_var(--color-ink)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-blue)]"
+        aria-label="Lihat proyek sebelumnya"
+      >
+        <span aria-hidden="true">←</span>
+        <span class="hidden sm:inline">Sebelumnya</span>
+        <span class="sm:hidden">Prev</span>
+      </button>
+
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <span
+          id="pm-counter"
+          class="font-['JetBrains_Mono'] text-xs font-black px-2 py-1 bg-[var(--color-canvas-card)] border-[2px] border-[var(--color-ink)] text-[var(--color-ink)] shrink-0"
+        >
+          01 / 04
+        </span>
+        <a
+          id="pm-footer-cta"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 bg-[var(--color-ink)] hover:bg-[var(--color-accent-blue)] text-white font-['JetBrains_Mono'] text-xs font-bold uppercase border-[2px] border-[var(--color-ink)] shadow-[2px_2px_0_var(--color-ink)] transition-colors truncate max-w-[260px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-blue)]"
+        >
+          <span id="pm-footer-cta-label">Kunjungi Website Resmi</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <button
+        id="pm-next-btn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 bg-[var(--color-canvas-card)] hover:bg-[var(--color-ink)] hover:text-white text-[var(--color-ink)] font-['JetBrains_Mono'] text-[11px] sm:text-xs font-bold uppercase border-[2px] border-[var(--color-ink)] shadow-[2px_2px_0_var(--color-ink)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-blue)]"
+        aria-label="Lihat proyek berikutnya"
+      >
+        <span class="hidden sm:inline">Berikutnya</span>
+        <span class="sm:hidden">Next</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Pre-rendered Project Detail Templates (preserves 100% existing detail structure uniformly) -->
+{projects.map((project) => {
+  const accent = PROJECT_ACCENT_STYLES[project.accentTheme];
+  return (
+    <template id={`tpl-project-${project.id}`}>
+      <!-- 1. Header Metadata & Context -->
+      <div class="pm-stagger grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 space-y-2">
+          {project.awardBadge && (
+            <div class={`inline-flex items-center gap-1.5 px-2.5 py-1 ${accent.barBgClass} ${accent.barTextClass} border-[2px] border-[var(--color-ink)] font-['JetBrains_Mono'] text-[10px] sm:text-xs font-black shadow-[2px_2px_0_var(--color-ink)]`}>
+              {project.awardBadge}
+            </div>
+          )}
+          <h3 data-pm-heading class="font-['Archivo_Black'] text-xl sm:text-2xl md:text-3xl text-[var(--color-ink)] leading-snug">
+            {project.title}
+          </h3>
+          <p class="font-['Space_Grotesk'] text-sm sm:text-base font-medium text-neutral-800">
+            {project.subtitle}
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 bg-[var(--color-canvas)] border-[2px] border-[var(--color-ink)] p-3.5 space-y-2">
+          <div class="font-['JetBrains_Mono'] text-[10px] font-bold uppercase text-neutral-600">
+            Peran: <span class="text-[var(--color-ink)]">{project.role}</span>
+          </div>
+          <div class="font-['Space_Grotesk'] text-xs sm:text-sm font-bold text-[var(--color-ink)] flex items-center gap-2">
+            {project.visualAssets.sragenLogo && (
+              <img src={project.visualAssets.sragenLogo} alt="Logo Kab. Sragen" class="w-6 h-6 object-contain shrink-0" />
+            )}
+            <span>{project.client}</span>
+          </div>
+          <div class="font-['JetBrains_Mono'] text-[11px] text-neutral-700 pt-1.5 border-t border-[var(--color-ink)]/20">
+            Cakupan: <span class="font-bold text-[var(--color-ink)]">{project.targetAudience}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Browser Hero Preview & Architecture Modules -->
+      {project.visualAssets.hero && (
+        <div class="pm-stagger space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 border-b-[2px] border-[var(--color-ink)] pb-2">
+            <div class="flex items-center gap-2">
+              <span class={`w-3 h-3 ${accent.barBgClass} border border-[var(--color-ink)] inline-block`}></span>
+              <span class="font-['JetBrains_Mono'] text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--color-ink)]">
+                {project.modulesTitle || 'ARSITEKTUR & PREVIEW SISTEM'}:
+              </span>
+            </div>
+            {project.modulesMeta && (
+              <span class="font-['JetBrains_Mono'] text-[11px] text-neutral-600">
+                {project.modulesMeta}
+              </span>
+            )}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- Browser Window Showcase (7 cols) -->
+            <div class="lg:col-span-7 border-[3px] border-[var(--color-ink)] bg-black p-2 shadow-[4px_4px_0_var(--color-ink)] flex flex-col justify-between">
+              <div>
+                <div class="bg-[#0A0A0A] text-white px-3 py-1.5 font-['JetBrains_Mono'] text-[10px] sm:text-[11px] flex items-center justify-between border-b border-white/20 gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[var(--color-telkom)] inline-block shrink-0"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[var(--color-highlight)] inline-block shrink-0"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[var(--color-mint)] inline-block shrink-0"></span>
+                    <span class="ml-2 font-bold text-neutral-300 truncate">{project.domain}</span>
+                  </div>
+                  {project.ctaUrl && (
+                    <a
+                      href={project.ctaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class={`inline-flex items-center gap-1 px-2 py-0.5 ${accent.barBgClass} ${accent.barTextClass} font-black text-[10px] uppercase hover:bg-white hover:text-black transition-colors shrink-0 whitespace-nowrap`}
+                    >
+                      <span>Live Website ↗</span>
+                    </a>
+                  )}
+                </div>
+                <a
+                  href={project.ctaUrl || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="block relative bg-white border border-white/20 mt-1.5 group cursor-pointer"
+                  title={`Buka ${project.domain} di tab baru`}
+                >
+                  <img
+                    src={project.visualAssets.hero}
+                    alt={`Tampilan antarmuka ${project.title}`}
+                    data-modal-hero-img
+                    class="w-full h-auto object-cover group-hover:opacity-95 transition-opacity"
+                  />
+                  <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span class="bg-[var(--color-highlight)] text-[var(--color-ink)] font-['JetBrains_Mono'] text-xs font-bold px-3 py-1.5 border-[2px] border-[var(--color-ink)] shadow-[3px_3px_0_#000]">
+                      Klik untuk Buka Website Live ↗
+                    </span>
+                  </div>
+                </a>
+              </div>
+              <div class="pt-2 px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1 font-['JetBrains_Mono'] text-[11px] text-white/90">
+                <span class="truncate">{project.subtitle}</span>
+                {project.ctaUrl && (
+                  <a
+                    href={project.ctaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-[var(--color-highlight)] hover:underline font-bold shrink-0"
+                  >
+                    Buka {project.domain} ↗
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <!-- 3 Module Highlight Cards (5 cols) -->
+            {project.modules && (
+              <div class="lg:col-span-5 grid grid-cols-1 gap-3">
+                {project.modules.map((mod, mIdx) => {
+                  const titleColorCls =
+                    mod.titleColor === 'telkom'
+                      ? 'text-[var(--color-telkom)]'
+                      : mod.titleColor === 'accent-blue'
+                        ? 'text-[var(--color-accent-blue)]'
+                        : 'text-[var(--color-ink)]';
+                  const pillBgCls =
+                    mod.badgeTone === 'highlight'
+                      ? 'bg-[var(--color-highlight)]'
+                      : mod.badgeTone === 'mint'
+                        ? 'bg-[var(--color-mint)]'
+                        : 'bg-[var(--color-canvas-card)]';
+                  const cardSurfaceCls = mIdx % 2 === 0 ? 'bg-[var(--color-canvas)]' : 'bg-[var(--color-canvas-card)]';
+                  return (
+                    <div class={`border-[2px] border-[var(--color-ink)] ${cardSurfaceCls} p-3.5 space-y-1 shadow-[3px_3px_0_var(--color-ink)]`}>
+                      <div class="flex items-center justify-between gap-2 font-['JetBrains_Mono'] text-xs font-bold">
+                        <span class={`${titleColorCls} uppercase`}>{mod.label}</span>
+                        <span class={`${pillBgCls} text-[var(--color-ink)] px-1.5 py-0.5 border border-[var(--color-ink)] text-[10px] shrink-0 whitespace-nowrap`}>
+                          {mod.badge}
+                        </span>
+                      </div>
+                      <p class="font-['Space_Grotesk'] text-xs text-neutral-800 leading-relaxed">
+                        {mod.description}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      <!-- 3. Problem vs Solution Breakdown -->
+      <div class="pm-stagger grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
+        <div class="border-[3px] border-[var(--color-ink)] bg-[#FFF7F7] p-4 sm:p-5 space-y-2.5">
+          <div class="inline-block px-2.5 py-0.5 bg-[var(--color-telkom)] text-white font-['JetBrains_Mono'] text-xs font-bold uppercase tracking-wider">
+            TANTANGAN / MASALAH
+          </div>
+          <p class="font-['Space_Grotesk'] text-xs sm:text-sm text-neutral-800 leading-relaxed">
+            {project.problem}
+          </p>
+          {project.problemNote && (
+            <div class="pt-1 font-['JetBrains_Mono'] text-xs text-[var(--color-telkom)] font-semibold">
+              {project.problemNote}
+            </div>
+          )}
+        </div>
+
+        <div class="border-[3px] border-[var(--color-ink)] bg-[#F8FFF9] p-4 sm:p-5 space-y-2.5">
+          <div class="inline-block px-2.5 py-0.5 bg-[var(--color-ink)] text-[var(--color-highlight)] font-['JetBrains_Mono'] text-xs font-bold uppercase tracking-wider">
+            SOLUSI & IMPLEMENTASI
+          </div>
+          <ul class="space-y-2 font-['Space_Grotesk'] text-xs sm:text-sm text-neutral-800">
+            {project.whatAdzkaBuilt.map((item) => (
+              <li class="flex items-start gap-2">
+                <span class="inline-block w-1.5 h-1.5 bg-[var(--color-ink)] mt-1.5 shrink-0"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4A. Optional Business Model Pillars (TelUGig) -->
+      {project.businessModel && (
+        <div class="pm-stagger border-[3px] border-[var(--color-ink)] bg-[var(--color-canvas-card)] p-4 sm:p-5 space-y-3.5 shadow-[4px_4px_0_var(--color-ink)]">
+          <span class="font-['JetBrains_Mono'] text-xs font-bold uppercase text-neutral-600 tracking-wider block">
+            MODEL BISNIS & KEUNGGULAN UTAMA:
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="border-[2px] border-[var(--color-ink)] p-3 bg-[var(--color-highlight)]/30 space-y-1">
+              <span class="font-['JetBrains_Mono'] text-xs font-black text-[var(--color-telkom)] uppercase block">01. ZERO-FEE</span>
+              <div class="font-['Space_Grotesk'] text-xs sm:text-sm font-bold text-[var(--color-ink)]">{project.businessModel.studentFee}</div>
+            </div>
+            <div class="border-[2px] border-[var(--color-ink)] p-3 bg-[var(--color-accent-blue)]/10 space-y-1">
+              <span class="font-['JetBrains_Mono'] text-xs font-black text-[var(--color-accent-blue)] uppercase block">02. CLIENT REVENUE</span>
+              <div class="font-['Space_Grotesk'] text-xs sm:text-sm font-bold text-[var(--color-ink)]">{project.businessModel.clientFee}</div>
+            </div>
+            <div class="border-[2px] border-[var(--color-ink)] p-3 bg-[var(--color-telkom)]/10 space-y-1">
+              <span class="font-['JetBrains_Mono'] text-xs font-black text-[var(--color-telkom)] uppercase block">03. REKBER / ESCROW</span>
+              <div class="font-['Space_Grotesk'] text-xs sm:text-sm font-bold text-[var(--color-ink)]">{project.businessModel.security}</div>
+            </div>
+            <div class="border-[2px] border-[var(--color-ink)] p-3 bg-[var(--color-canvas)] space-y-1">
+              <span class="font-['JetBrains_Mono'] text-xs font-black text-[var(--color-ink)] uppercase block">04. TARGET PASAR</span>
+              <div class="font-['Space_Grotesk'] text-xs sm:text-sm font-bold text-[var(--color-ink)]">{project.businessModel.targetMarket}</div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <!-- 4B. Optional Circular Economy Metrics Strip (SoilOAP) -->
+      {project.circularModel && (
+        <div class="pm-stagger border-[3px] border-[var(--color-ink)] bg-[var(--color-canvas)] p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="font-['JetBrains_Mono'] text-xs font-bold text-[var(--color-ink)] uppercase tracking-wider flex items-center gap-2">
+              <span class="w-2.5 h-2.5 bg-[var(--color-mint)] border border-[var(--color-ink)] inline-block"></span>
+              MODEL EKONOMI SIRKULAR & KELAYAKAN FINANSIAL:
+            </span>
+            <span class="font-['JetBrains_Mono'] text-[11px] font-bold text-[var(--color-accent-blue)] uppercase">
+              Validasi Proposal 40 Halaman
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-[var(--color-canvas-card)] border-[2px] border-[var(--color-ink)] p-3 shadow-[2px_2px_0_var(--color-ink)]">
+              <div class="font-['JetBrains_Mono'] text-[10px] font-bold text-neutral-500 uppercase">Kemitraan Hulu (UMKM)</div>
+              <div class="font-['Space_Grotesk'] text-xs sm:text-sm font-black text-[var(--color-ink)] mt-1">{project.circularModel.buybackPrice}</div>
+            </div>
+            <div class="bg-[var(--color-canvas-card)] border-[2px] border-[var(--color-ink)] p-3 shadow-[2px_2px_0_var(--color-ink)]">
+              <div class="font-['JetBrains_Mono'] text-[10px] font-bold text-neutral-500 uppercase">Rendemen & Standar SNI</div>
+              <div class="font-['Space_Grotesk'] text-xs sm:text-sm font-black text-[var(--color-accent-blue)] mt-1">{project.circularModel.conversionRatio}</div>
+            </div>
+            <div class="bg-[var(--color-canvas-card)] border-[2px] border-[var(--color-ink)] p-3 shadow-[2px_2px_0_var(--color-ink)]">
+              <div class="font-['JetBrains_Mono'] text-[10px] font-bold text-neutral-500 uppercase">Harga Hilir & Refill</div>
+              <div class="font-['Space_Grotesk'] text-xs sm:text-sm font-black text-[var(--color-ink)] mt-1">{project.circularModel.retailPrice}</div>
+            </div>
+            <div class="bg-[var(--color-canvas-card)] border-[2px] border-[var(--color-ink)] p-3 shadow-[2px_2px_0_var(--color-ink)]">
+              <div class="font-['JetBrains_Mono'] text-[10px] font-bold text-neutral-500 uppercase">BEP & Payback Period</div>
+              <div class="font-['Space_Grotesk'] text-xs sm:text-sm font-black text-[var(--color-telkom)] mt-1">{project.circularModel.breakEven}</div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <!-- 5. Competition Gallery (when present, e.g. TelUGig podium & jury pitching) -->
+      {(project.visualAssets.victoryPhoto || project.visualAssets.pitchPhoto) && (
+        <div class="pm-stagger space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b-[2px] border-[var(--color-ink)] pb-2">
+            <span class="font-['JetBrains_Mono'] text-xs font-bold uppercase tracking-wider text-[var(--color-ink)]">
+              DOKUMENTASI PRESENTASI & PENGHARGAAN:
+            </span>
+            <span class="font-['JetBrains_Mono'] text-[11px] text-neutral-600">
+              BizCREATE 2026 · Bojongsoang, Bandung
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            {project.visualAssets.victoryPhoto && (
+              <div class="lg:col-span-5 border-[3px] border-[var(--color-ink)] bg-[var(--color-canvas-card)] shadow-[4px_4px_0_var(--color-ink)] flex flex-col justify-between overflow-hidden">
+                <div>
+                  <div class="bg-[var(--color-highlight)] border-b-[2px] border-[var(--color-ink)] px-3 py-1.5 font-['JetBrains_Mono'] text-[11px] font-black flex items-center justify-between">
+                    <span>🏆 PODIUM JUARA 1 RESMI</span>
+                    <span class="bg-[var(--color-ink)] text-white px-1.5 py-0.5 text-[10px]">BIZCREATE 2026</span>
+                  </div>
+                  <div class="relative bg-neutral-900 border-b-[2px] border-[var(--color-ink)] overflow-hidden">
+                    <img
+                      src={project.visualAssets.victoryPhoto}
+                      alt="Tim TelUGig memegang sertifikat Juara 1 BizCREATE 2026"
+                      class="w-full h-[260px] object-cover object-top"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <p class="p-3 bg-[var(--color-canvas)] font-['Space_Grotesk'] text-xs text-neutral-800">
+                  Muhammad Adzka Arroya (kiri) bersama tim memegang sertifikat resmi Juara 1 kompetisi Business Plan TelUGig.
+                </p>
+              </div>
+            )}
+
+            {project.visualAssets.pitchPhoto && (
+              <div class="lg:col-span-7 border-[3px] border-[var(--color-ink)] bg-[var(--color-canvas-card)] shadow-[4px_4px_0_var(--color-ink)] flex flex-col justify-between overflow-hidden">
+                <div>
+                  <div class="bg-[var(--color-ink)] text-white border-b-[2px] border-[var(--color-ink)] px-3 py-1.5 font-['JetBrains_Mono'] text-[11px] font-bold flex items-center justify-between">
+                    <span>🎤 SESI PITCHING DI DEPAN DEWAN JURI</span>
+                    <span class="bg-[var(--color-accent-blue)] text-white px-1.5 py-0.5 text-[10px]">FINAL</span>
+                  </div>
+                  <div class="relative bg-neutral-900 border-b-[2px] border-[var(--color-ink)] overflow-hidden">
+                    <img
+                      src={project.visualAssets.pitchPhoto}
+                      alt="Sesi pitching TelUGig di depan dewan juri BizCREATE"
+                      class="w-full h-[200px] sm:h-[220px] object-cover object-center"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <div class="p-3 bg-[var(--color-highlight)]/20 space-y-1">
+                  <p class="font-['Space_Grotesk'] text-xs text-[var(--color-ink)] font-medium leading-relaxed">
+                    "Skema Zero-Fee Policy menghilangkan barrier masuk talenta kampus, sementara 15% Success Fee dan Escrow menjamin kenyamanan UMKM."
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      <!-- 6. Tech Stack Badges -->
+      <div class="pm-stagger border-t-[2px] border-[var(--color-ink)] pt-4">
+        <span class="font-['JetBrains_Mono'] text-xs font-bold uppercase text-neutral-600 block mb-2.5">
+          TECH STACK & KOMPETENSI:
+        </span>
+        <div class="flex flex-wrap gap-2">
+          {project.techStack.map((tech) => (
+            <span class="font-['JetBrains_Mono'] text-xs font-bold px-2.5 py-1 bg-[var(--color-canvas-card)] border-[2px] border-[var(--color-ink)] shadow-[2px_2px_0_var(--color-ink)] text-[var(--color-ink)]">
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- 7. Results Strip & Call-to-Action Banner -->
+      <div class="pm-stagger space-y-4">
+        <div class="bg-[var(--color-canvas)] border-[3px] border-[var(--color-ink)] p-4 sm:p-5 space-y-3">
+          <div class="font-['JetBrains_Mono'] text-xs font-bold text-[var(--color-ink)] uppercase tracking-wider flex items-center gap-2">
+            <span class={`w-2.5 h-2.5 ${accent.dotColorClass} border border-[var(--color-ink)] inline-block`}></span>
+            <span>{project.resultsTitle || 'HASIL & IMPACT NYATA'}:</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {project.results.map((res, rIdx) => (
+              <div class="bg-[var(--color-canvas-card)] border-[2px] border-[var(--color-ink)] p-3 shadow-[2px_2px_0_var(--color-ink)]">
+                <div class="font-['JetBrains_Mono'] text-xs font-black text-[var(--color-accent-blue)] mb-1">
+                  [0{rIdx + 1}]
+                </div>
+                <p class="font-['Space_Grotesk'] text-xs font-semibold text-[var(--color-ink)]">
+                  {res}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {project.ctaUrl && (
+          <div class={`flex flex-col sm:flex-row items-center justify-between gap-4 p-4 sm:p-5 ${accent.ctaAccentBgClass} border-[3px] border-[var(--color-ink)] shadow-[4px_4px_0_var(--color-ink)]`}>
+            <div class="space-y-1 text-center sm:text-left">
+              <div class="font-['Archivo_Black'] text-sm sm:text-base text-[var(--color-ink)] uppercase">
+                {project.awardBadge ? `${project.awardBadge} · Live Preview` : 'Tersedia Online & Dapat Diakses Publik'}
+              </div>
+              <div class="font-['Space_Grotesk'] text-xs text-[var(--color-ink)] font-medium flex flex-wrap items-center justify-center sm:justify-start gap-1">
+                <span>Domain:</span>
+                <code class="font-['JetBrains_Mono'] font-bold text-[11px] bg-[var(--color-canvas-card)] px-1.5 py-0.5 border border-[var(--color-ink)] text-[var(--color-ink)]">
+                  {project.domain}
+                </code>
+              </div>
+            </div>
+            <a
+              href={project.ctaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[var(--color-ink)] text-white font-['JetBrains_Mono'] text-xs sm:text-sm font-bold uppercase tracking-wider border-[2px] border-[var(--color-ink)] shadow-[3px_3px_0_#fff] hover:bg-[var(--color-accent-blue)] hover:translate-x-[1px] hover:translate-y-[1px] transition-all shrink-0"
+            >
+              <span>{project.ctaLabel || 'Kunjungi Website Resmi'}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        )}
+      </div>
+    </template>
+  );
+})}
+
+<script id="projects-modal-meta" type="application/json" set:html={JSON.stringify(projectMetaList)}></script>

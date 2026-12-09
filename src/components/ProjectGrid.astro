@@ -1,0 +1,20 @@
+---
+import type { CaseStudy } from '../data/content';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  projects: CaseStudy[];
+}
+
+const { projects } = Astro.props;
+---
+
+<div
+  id="projects-grid"
+  class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
+  aria-label="Daftar proyek dan studi kasus"
+>
+  {projects.map((project, index) => (
+    <ProjectCard project={project} index={index} />
+  ))}
+</div>

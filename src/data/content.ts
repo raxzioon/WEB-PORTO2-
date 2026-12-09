@@ -5,9 +5,26 @@ export interface Metric {
   detail: string;
 }
 
+export type ProjectThemeAccent = 'highlight' | 'telkom' | 'accent-blue' | 'mint';
+
+export interface ProjectModuleHighlight {
+  label: string;
+  badge: string;
+  badgeTone: 'white' | 'highlight' | 'mint';
+  titleColor: 'ink' | 'telkom' | 'accent-blue';
+  description: string;
+}
+
 export interface CaseStudy {
   id: string;
+  numberLabel: string;
   badge: string;
+  shortCategory: string;
+  awardBadge?: string;
+  accentTheme: ProjectThemeAccent;
+  domain: string;
+  thumbnail: string;
+  shortDescription: string;
   title: string;
   subtitle: string;
   role: string;
@@ -15,8 +32,13 @@ export interface CaseStudy {
   client: string;
   targetAudience: string;
   problem: string;
+  problemNote?: string;
   whatAdzkaBuilt: string[];
   techStack: string[];
+  modulesTitle?: string;
+  modulesMeta?: string;
+  modules?: ProjectModuleHighlight[];
+  resultsTitle?: string;
   results: string[];
   businessModel?: {
     studentFee: string;
@@ -195,7 +217,13 @@ export const siteContent = {
   caseStudies: [
     {
       id: 'desa-denanyar',
+      numberLabel: '01',
       badge: 'PROYEK #01 — GOVTECH PELAYANAN PUBLIK',
+      shortCategory: 'GOVTECH WEB APP',
+      accentTheme: 'highlight',
+      domain: 'denanyar-tangen.desa.id',
+      thumbnail: '/images/denanyar-hero.jpg',
+      shortDescription: 'Portal pelayanan publik mandiri & surat menyurat online berbasis Laravel untuk 4.500+ warga Desa Denanyar, Sragen.',
       title: 'Platform Digital Desa Denanyar',
       subtitle: 'Modernisasi Birokrasi Pelayanan Publik & Surat Menyurat Online Mandiri Warga',
       role: 'Full Stack Developer (Kontrak)',
@@ -203,6 +231,7 @@ export const siteContent = {
       client: 'Pemerintah Desa Denanyar, Kec. Tangen, Kab. Sragen',
       targetAudience: '4.500+ Warga Desa (1.503 Kepala Keluarga, 19 RT, 4 Kebayanan)',
       problem: 'Sebelumnya, seluruh proses permohonan surat keterangan (Surat Domisili, Surat Usaha, SKTM) mewajibkan warga datang langsung dan mengantre di kantor desa. Berkas fisik rentan tercecer, proses validasi lambat, dan perangkat desa kesulitan menampilkan data demografi kependudukan secara real-time untuk laporan instansi tingkat kabupaten.',
+      problemNote: 'Bottleneck: Warga harus izin kerja hanya untuk antre berkas fisik surat di balai desa.',
       whatAdzkaBuilt: [
         'Merancang dan membangun web app mandiri dari nol dengan Laravel, Livewire, dan Tailwind CSS.',
         'Mengembangkan sistem mandiri "Surat Menyurat Online" dengan formulir terstruktur yang langsung masuk ke antrean verifikasi perangkat desa.',
@@ -210,13 +239,39 @@ export const siteContent = {
         'Mengonfigurasi environment kontainer Docker Sail dan database MySQL untuk memastikan keandalan deployment.',
       ],
       techStack: ['Laravel', 'Livewire', 'Tailwind CSS', 'Docker Sail', 'MySQL'],
+      modulesTitle: 'ARSITEKTUR & FITUR KUNCI SISTEM DENANYAR',
+      modulesMeta: 'Sragen, Jawa Tengah',
+      modules: [
+        {
+          label: 'Modul 01: Surat Online',
+          badge: 'Warga Mandiri',
+          badgeTone: 'white',
+          titleColor: 'telkom',
+          description: 'Warga mengisi formulir surat (Domisili, Usaha, SKTM) lewat HP tanpa perlu antre fisik di balai desa.',
+        },
+        {
+          label: 'Modul 02: Dashboard Demografi',
+          badge: 'Real-Time Data',
+          badgeTone: 'highlight',
+          titleColor: 'accent-blue',
+          description: 'Visualisasi data 4.458 penduduk, 1.503 KK, dan 19 RT untuk kebutuhan pelaporan cepat aparatur desa.',
+        },
+        {
+          label: 'Modul 03: Docker & Admin Super',
+          badge: 'Containerized',
+          badgeTone: 'white',
+          titleColor: 'ink',
+          description: 'Pengelolaan hak akses staf desa, publikasi warta komunitas, dan environment Docker Sail yang reliabel.',
+        },
+      ],
+      resultsTitle: 'HASIL & IMPACT NYATA',
       results: [
         'Sistem siap melayani 4.458 warga desa tanpa kendala bottleneck birokrasi manual.',
         'Pangkas waktu tunggu pengurusan surat administrasi dari hari ke menit.',
         'Data kependudukan 1.503 KK dan 19 RT kini terpetakan secara digital dan transparan.',
         'Aparatur desa memiliki panel kendali terpusat yang mudah dipahami staf non-teknis.',
       ],
-      ctaLabel: 'Kunjungi Website Resmi Desa Denanyar',
+      ctaLabel: 'Kunjungi Website Resmi',
       ctaUrl: 'https://denanyar-tangen.desa.id/',
       visualAssets: {
         hero: '/images/denanyar-hero.jpg',
@@ -231,7 +286,14 @@ export const siteContent = {
     },
     {
       id: 'telugig',
+      numberLabel: '02',
       badge: 'PROYEK #02 — STARTUP & BIZ PLAN KAMPUS',
+      shortCategory: 'STARTUP & PROTOTYPE',
+      awardBadge: '🏆 JUARA 1 BIZCREATE 2026',
+      accentTheme: 'telkom',
+      domain: 'tel-u-gig.vercel.app',
+      thumbnail: '/images/telugig-prototype.jpg',
+      shortDescription: 'Juara 1 BizCREATE 2026: marketplace freelance mahasiswa Telkom x UMKM lokal dengan skema 0% komisi & Escrow.',
       title: 'TelUGig — Hyper-Local Campus Freelance',
       subtitle: 'Platform Penghubung Talenta Mahasiswa Telkom University x Digitalisasi UMKM Lokal',
       role: 'Co-Founder & Business/Tech Strategist (Tim Power Ranger Bojongsoang)',
@@ -239,6 +301,7 @@ export const siteContent = {
       client: 'Ekosistem Mahasiswa Telkom University & UMKM Sekitar Kampus',
       targetAudience: 'Talenta Mahasiswa Aktif & Pemilik Usaha Mikro/Kecil/Menengah',
       problem: 'Mahasiswa bertalenta sering kesulitan mendapatkan jam terbang proyek nyata karena platform freelance global mengenakan potongan fee besar (hingga 20%) serta risiko gagal bayar. Di saat bersamaan, ratusan UMKM di sekitar kampus butuh bantuan desain, digital marketing, dan pembuatan web terjangkau, namun ragu menyewa pihak luar tanpa jaminan kepastian hasil.',
+      problemNote: 'Kesenjangan: Mahasiswa butuh jam terbang riil; UMKM butuh harga wajar tanpa risiko uang dibawa kabur.',
       whatAdzkaBuilt: [
         'Merancang arsitektur produk dan model bisnis freelance hiper-lokal berlandaskan survei dan wawancara pasar langsung.',
         'Menerapkan skema "Zero-Fee Policy" bagi mahasiswa: mahasiswa menerima 100% dari bayaran proyek tanpa potongan komisi sama sekali.',
@@ -247,6 +310,31 @@ export const siteContent = {
         'Membangun web prototype interaktif (tel-u-gig.vercel.app) dengan mode Mahasiswa & Klien, fitur Bursa Aktif, jalur Beginner Lane, serta tampilan Alur Escrow (DP 50% Wajib).',
       ],
       techStack: ['Product Strategy', 'Market Validation', 'Escrow System Design', 'Fintech Model', 'B2B Workflow', 'Web Prototype', 'Vercel'],
+      modulesTitle: 'WEB PROTOTYPE INTERAKTIF & FITUR KUNCI',
+      modulesMeta: 'Live Preview • tel-u-gig.vercel.app',
+      modules: [
+        {
+          label: 'Fitur 01: Beginner Lane',
+          badge: 'Ramah Pemula',
+          badgeTone: 'white',
+          titleColor: 'accent-blue',
+          description: 'Jalur khusus agar mahasiswa dapat mengambil proyek pertama dan membangun portofolio otomatis tanpa bersaing langsung melawan freelancer senior.',
+        },
+        {
+          label: 'Fitur 02: Bursa Proyek Aktif',
+          badge: 'Dual Mode',
+          badgeTone: 'highlight',
+          titleColor: 'telkom',
+          description: 'Navigasi peran Mahasiswa & Klien dengan kartu brief proyek aktif (tag keahlian, estimasi waktu, & jumlah pelamar) serta aksi Posting Proyek Klien.',
+        },
+        {
+          label: 'Fitur 03: Alur Escrow',
+          badge: 'DP 50% Wajib',
+          badgeTone: 'mint',
+          titleColor: 'ink',
+          description: 'Panel anggaran terproteksi dan toggle Alur Escrow untuk mensimulasikan kewajiban DP 50% guna mengamankan pembayaran bagi kedua belah pihak.',
+        },
+      ],
       ctaLabel: 'Buka Prototype TelUGig',
       ctaUrl: 'https://tel-u-gig.vercel.app/',
       businessModel: {
@@ -255,6 +343,7 @@ export const siteContent = {
         security: 'Escrow / Mandatory DP (Proteksi dana dua arah)',
         targetMarket: 'Mahasiswa Telkom University x UMKM Bandung Raya',
       },
+      resultsTitle: 'HASIL & PENGAKUAN RESMI',
       results: [
         'Meraih Juara 1 Business Plan Competition BizCREATE 2026 (FKS Telkom University).',
         'Validasi model bisnis yang berkelanjutan dan adil bagi ekosistem talenta muda.',
@@ -270,7 +359,13 @@ export const siteContent = {
     },
     {
       id: 'it-helpdesk-system',
+      numberLabel: '03',
       badge: 'PROYEK #03 — TUGAS AKHIR PENGEMBANGAN APLIKASI WEBSITE',
+      shortCategory: 'FULL-STACK LARAVEL 13',
+      accentTheme: 'accent-blue',
+      domain: 'helpdesk-it-gacor.vercel.app',
+      thumbnail: '/images/it-helpdesk-hero.jpg',
+      shortDescription: 'Portal helpdesk Laravel 13 & Sanctum REST API dengan nomor tiket otomatis, Knowledge Base mandiri, dan inventaris aset PC.',
       title: 'IT Helpdesk System — Tugas Akhir Pengembangan Aplikasi Website',
       subtitle: 'Portal Pelaporan Kendala IT Terpusat, Knowledge Base Mandiri, Inventaris Aset PC & RESTful API',
       role: 'Full-Stack Web Developer (Laravel 13 & Sanctum API)',
@@ -278,6 +373,7 @@ export const siteContent = {
       client: 'Tugas Akhir Mata Kuliah Pengembangan Aplikasi Website (Telkom University)',
       targetAudience: 'Karyawan / Pengguna Internal, Teknisi IT, & Administrator Sistem',
       problem: 'Pelaporan kendala IT di lingkungan organisasi kerap tersebar tanpa nomor tiket standar, panduan solusi mandiri, maupun keterkaitan dengan kode perangkat PC yang bermasalah. Pengguna membutuhkan portal satu pintu untuk mencari solusi cepat sebelum melapor, sementara admin memerlukan panel manajemen data dan API yang terstruktur.',
+      problemNote: 'Tujuan: Satu portal terpadu untuk pelaporan tiket, panduan mandiri, inventaris aset, & RESTful API.',
       whatAdzkaBuilt: [
         'Membangun form pengajuan tiket kendala IT berbasis Laravel 13 dengan nomor tiket otomatis (TKT-YYYYMM-XXXX), pilihan prioritas, serta auto-fill parameter kategori (?kategori=) dan aset (?aset=).',
         'Mengembangkan modul Knowledge Base mandiri (/knowledge-base) lengkap dengan pencarian judul (search), filter kategori, panduan langkah perbaikan, dan tombol eskalasi pembuatan tiket.',
@@ -285,6 +381,32 @@ export const siteContent = {
         'Mengimplementasikan autentikasi berbasis role (auth & role:admin), pembatasan percobaan login (throttle:20,1), 4 modul CRUD Admin (/admin/kategori, /artikel, /teknisi, /aset), dan RESTful API Laravel Sanctum (/api/kategori, /api/knowledge-base, /api/user).',
       ],
       techStack: ['Laravel 13', 'PHP', 'Blade & Tailwind CSS', 'Laravel Sanctum', 'RESTful API', 'SQL Database', 'Vercel'],
+      modulesTitle: 'ARSITEKTUR & MODUL TERIMPLEMENTASI',
+      modulesMeta: 'Laravel 13 • Sanctum API',
+      modules: [
+        {
+          label: 'Modul 01: Tiket & Knowledge Base',
+          badge: 'TKT-YYYYMM',
+          badgeTone: 'white',
+          titleColor: 'accent-blue',
+          description: 'Pelaporan masalah dengan ID tiket otomatis, auto-fill ?kategori= & ?aset=, serta artikel panduan langkah demi langkah dengan pencarian & filter.',
+        },
+        {
+          label: 'Modul 02: Teknisi & Aset PC',
+          badge: 'Per Departemen',
+          badgeTone: 'highlight',
+          titleColor: 'telkom',
+          description: 'Status ketersediaan teknisi (Tersedia/Sibuk/Libur) dan inventaris PC per departemen (Baik, Perlu Servis, Rusak) dengan tombol Laporkan cepat.',
+        },
+        {
+          label: 'Modul 03: Admin CRUD & REST API',
+          badge: 'Sanctum Auth',
+          badgeTone: 'mint',
+          titleColor: 'ink',
+          description: 'Panel /admin/* (Kategori, Artikel KB, Teknisi, Aset PC) terproteksi role:admin serta endpoint JSON /api/kategori, /api/knowledge-base, & /api/user.',
+        },
+      ],
+      resultsTitle: 'RINGKASAN KAPABILITAS SISTEM',
       results: [
         'Pengajuan tiket terstandar dengan kode unik otomatis TKT-YYYYMM-XXXX dan keterkaitan langsung ke inventaris PC.',
         'Tautan lintas modul aktif: pembuatan tiket bisa langsung membawa konteks kategori maupun kode aset dari halaman terkait.',
@@ -299,7 +421,14 @@ export const siteContent = {
     },
     {
       id: 'soiloap',
+      numberLabel: '04',
       badge: 'PROYEK #04 — ECO-CIRCULAR BUSINESS & PROTOTYPE',
+      shortCategory: 'ECO-CIRCULAR BIZ PLAN',
+      awardBadge: '🏅 SEMIFINALIST BPC UNTIDAR 2026',
+      accentTheme: 'mint',
+      domain: 'soil-oap.vercel.app',
+      thumbnail: '/images/soiloap-prototype.jpg',
+      shortDescription: 'Semifinalis Nasional BPC Fisipreneur UNTIDAR 2026: konversi minyak jelantah UMKM menjadi sabun cuci piring sirkular SNI.',
       title: 'SoilOAP — Sabun Cuci Piring & Dapur Sirkular',
       subtitle: 'Ekonomi Sirkular Konversi Minyak Jelantah Melalui Skema Kemitraan Inklusif dengan UMKM Kuliner',
       role: 'Ketua Tim & Business/Product Strategist (Telkom University)',
@@ -307,6 +436,7 @@ export const siteContent = {
       client: 'National Business Plan Competition Fisipreneur 2026 — Universitas Tidar (UNTIDAR)',
       targetAudience: 'UMKM Kuliner (Bojongsoang, Dayeuhkolot, Baleendah) & Rumah Tangga',
       problem: 'Observasi lapangan pada 30 UMKM kuliner di sepanjang kawasan Bojongsoang & Dayeuhkolot menunjukkan tiap warung menghasilkan rata-rata 8–15 liter minyak jelantah per bulan, namun kerap dibuang ke drainase atau bergantung pada pengepul informal yang harganya fluktuatif. Di saat bersamaan, warung makan dan rumah tangga harus mengeluarkan biaya rutin Rp13.000–Rp20.000 per 500 mL untuk sabun cuci piring komersial.',
+      problemNote: 'Celah Pasar: Menjembatani limbah jelantah UMKM menuju kebutuhan sabun dapur higienis & ekonomis.',
       whatAdzkaBuilt: [
         'Memimpin tim Telkom University menyusun proposal bisnis ekonomi sirkular hingga lolos tahap Semifinal Nasional Business Plan Competition Fisipreneur 2026 (UNTIDAR).',
         'Merancang skema kemitraan hulu inklusif: pembelian tunai jelantah Rp4.500/liter disertai penjemputan terjadwal gratis, peminjaman jeriken bersih 20L, pencatatan transaksi digital, dan bonus 1 botol sabun tiap 15 liter setoran.',
@@ -314,12 +444,38 @@ export const siteContent = {
         'Membangun web prototype aktif (soil-oap.vercel.app) yang memvisualisasikan masalah limbah, proses pemurnian, perbandingan produk, skema kemitraan UMKM, dampak lingkungan, serta pemesanan WhatsApp.',
       ],
       techStack: ['Circular Economy', 'Unit Economics', 'Business Model Canvas', 'UMKM Supply Chain', 'Web Prototype', 'Vercel'],
+      modulesTitle: 'WEB SHOWCASE INTERAKTIF & PILAR SIRKULAR',
+      modulesMeta: 'Live Deployment • soil-oap.vercel.app',
+      modules: [
+        {
+          label: 'Pilar 01: Kemitraan Hulu UMKM',
+          badge: 'Rp4.500/L Cash',
+          badgeTone: 'white',
+          titleColor: 'accent-blue',
+          description: 'Pembelian minyak jelantah UMKM kuliner Bojongsoang–Dayeuhkolot disertai jemput gratis mingguan, pinjaman jeriken 20L, & bonus 1 botol tiap 15L setoran.',
+        },
+        {
+          label: 'Pilar 02: Pemurnian 8 Tahap',
+          badge: 'pH 8,5–9,5',
+          badgeTone: 'highlight',
+          titleColor: 'telkom',
+          description: 'Saringan mesh 100, adsorpsi arang aktif 3% penghilang bau tengik, & saponifikasi KOH menghasilkan sabun aroma jeruk nipis (1 L → 8 botol 500 mL).',
+        },
+        {
+          label: 'Pilar 03: Unit Economics & Varian',
+          badge: 'BEP 437 Unit',
+          badgeTone: 'mint',
+          titleColor: 'ink',
+          description: '4 SKU (Reguler Rp10rb, Paket 3 Rp27rb, Jeriken 5L Rp80rb, Refill Rp8rb), HPP Rp5.500, laba bersih Thn 1 Rp35,35 jt & ROI CAPEX 5,1 bulan.',
+        },
+      ],
       circularModel: {
         buybackPrice: 'Rp4.500/L Cash (Jemput gratis & bonus 1 botol/15 L)',
         conversionRatio: '1 L Jelantah → 8 Botol 500 mL (pH 8,5–9,5 SNI)',
         retailPrice: 'Rp8.000 – Rp10.000 / 500 mL (Hemat hingga 30%)',
         breakEven: 'BEP 437 unit/bln · Payback CAPEX 5,1 bulan',
       },
+      resultsTitle: 'CAPAIAN KOMPETISI & DAMPAK PROYEKSI',
       results: [
         'Lolos sebagai Semifinalist National Business Plan Competition Fisipreneur 2026 — Universitas Tidar (UNTIDAR).',
         'Proyeksi Tahun 1 menargetkan 25 mitra UMKM dan mengalihkan minimal 1.800 liter minyak jelantah per tahun dari drainase.',
