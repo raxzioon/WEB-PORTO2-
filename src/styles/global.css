@@ -30,7 +30,7 @@
 
   @media (min-width: 1024px) {
     html {
-      font-size: 11.5px;
+      font-size: 12.2px;
     }
   }
 
@@ -49,7 +49,7 @@
 
 @media (min-width: 1024px) {
   :root {
-    --container-7xl: 70rem;
+    --container-7xl: min(95vw, 1520px);
   }
 }
 
