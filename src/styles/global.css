@@ -30,7 +30,7 @@
 
   @media (min-width: 1024px) {
     html {
-      font-size: 12.8px;
+      font-size: 11.5px;
     }
   }
 
@@ -44,6 +44,12 @@
   ::selection {
     background-color: var(--color-highlight);
     color: #0A0A0A;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --container-7xl: 70rem;
   }
 }
 
