@@ -25,6 +25,19 @@
     background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-body);
+    font-size: 16px;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 14px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 12.8px;
+    }
   }
 
   body {
