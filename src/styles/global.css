@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant hover (&:hover);
 
 @theme {
   --color-canvas: #F4F0E6;
@@ -288,7 +289,7 @@ html.js-ready .timeline-item.is-revealed .timeline-node {
   cursor: grabbing;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) and (any-pointer: fine) {
   .lanyard-card-draggable {
     touch-action: none;
   }
