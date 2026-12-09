@@ -265,3 +265,35 @@ html.js-ready .timeline-item.is-revealed .timeline-node {
     transition: none !important;
   }
 }
+
+/* Interactive Hero Lanyard ID Card */
+.lanyard-card-draggable {
+  transform-origin: 50% 0%;
+  will-change: transform;
+  cursor: grab;
+}
+
+.lanyard-card-draggable.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lanyard-grab-handle {
+  touch-action: none;
+  cursor: grab;
+}
+
+.lanyard-card-draggable.is-dragging .lanyard-grab-handle {
+  cursor: grabbing;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lanyard-card-draggable {
+    touch-action: none;
+  }
+}
+
+#hero-section.is-lanyard-active {
+  z-index: 40;
+}
