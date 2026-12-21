@@ -130,7 +130,13 @@ const structuredData = {
       } catch (e) {}
     </script>
   </head>
-  <body class="bg-[#F4F0E6] text-[#0A0A0A] font-['Space_Grotesk'] antialiased selection:bg-[#FFD23F] selection:text-black w-full max-w-full overflow-x-hidden min-h-screen">
+  <body class="bg-[var(--color-canvas)] text-[var(--color-ink)] font-['Space_Grotesk'] antialiased selection:bg-[var(--color-highlight)] selection:text-black w-full max-w-full overflow-x-hidden min-h-screen">
+    <a
+      href="#main-content"
+      class="skip-link font-['JetBrains_Mono'] text-xs font-bold uppercase tracking-wider"
+    >
+      Lewati ke konten utama
+    </a>
     <slot />
 
     <!-- Snappy Neo-Brutalist Scroll & Counter Controller -->

@@ -17,40 +17,38 @@ const accent = PROJECT_ACCENT_STYLES[project.accentTheme];
   data-project-index={index}
   aria-haspopup="dialog"
   aria-controls="project-detail-modal"
-  class="scroll-reveal group w-full text-left flex flex-col bg-[var(--color-canvas-card)] border-[3px] border-[var(--color-ink)] shadow-[5px_5px_0_var(--color-ink)] hover:-translate-y-[3px] hover:shadow-[8px_8px_0_var(--color-ink)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_var(--color-ink)] transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--color-accent-blue)] overflow-hidden"
+  class="scroll-reveal group w-full text-left flex flex-col bg-[var(--color-canvas-card)] border-[3px] border-[var(--color-ink)] shadow-[6px_6px_0_var(--color-ink)] hover:-translate-y-[3px] hover:shadow-[8px_8px_0_var(--color-ink)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_var(--color-ink)] transition-all duration-150 overflow-hidden"
 >
-  <!-- Top Accent Bar Strip -->
   <div class={`h-2.5 w-full ${accent.barBgClass} border-b-[3px] border-[var(--color-ink)] shrink-0`} aria-hidden="true"></div>
 
-  <!-- 16/10 Aspect Thumbnail -->
-  <div class="relative aspect-[16/10] w-full overflow-hidden border-b-[3px] border-[var(--color-ink)] bg-[var(--color-canvas)] p-2.5 flex items-center justify-center shrink-0">
-    <div class="relative w-full h-full overflow-hidden bg-white border-[2px] border-[var(--color-ink)] shadow-[2px_2px_0_var(--color-ink)]">
+  <div class="relative aspect-[16/10] w-full overflow-hidden border-b-[3px] border-[var(--color-ink)] bg-[var(--color-surface-subtle)] p-2.5 flex items-center justify-center shrink-0">
+    <div class="relative w-full h-full overflow-hidden bg-white border-[2px] border-[var(--color-ink)]">
       <img
         src={project.thumbnail}
         alt={`Pratinjau ${project.title}`}
+        width="800"
+        height="500"
         data-card-thumb={project.id}
         class="w-full h-full object-contain transition-transform duration-200 group-hover:scale-105"
         loading={index < 2 ? 'eager' : 'lazy'}
       />
       <div
-        class="pointer-events-none absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center p-3 text-center"
+        class="pointer-events-none absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center p-3 text-center"
         aria-hidden="true"
       >
-        <span class="px-3 py-1.5 bg-[var(--color-highlight)] text-[var(--color-ink)] font-['JetBrains_Mono'] text-xs font-black uppercase tracking-wider border-[2px] border-[var(--color-ink)] shadow-[3px_3px_0_#000] translate-y-1.5 group-hover:translate-y-0 transition-transform duration-200">
-          Klik Lihat Detail ↗
+        <span class="px-3 py-1.5 bg-[var(--color-highlight)] text-[var(--color-ink)] font-['JetBrains_Mono'] text-xs font-black uppercase tracking-wider border-[2px] border-[var(--color-ink)] translate-y-1.5 group-hover:translate-y-0 transition-transform duration-200">
+          Lihat Detail
         </span>
       </div>
     </div>
   </div>
 
-  <!-- Compact Card Body -->
   <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5 w-full">
     <div class="space-y-2.5">
-      <!-- Small Number & Category Badge -->
       <div class="flex flex-wrap items-center gap-1.5">
         <span class={`inline-flex items-center gap-1 px-2 py-0.5 ${accent.barBgClass} ${accent.barTextClass} border border-[var(--color-ink)] font-['JetBrains_Mono'] text-[10px] sm:text-[11px] font-black uppercase tracking-wider`}>
           <span>#{project.numberLabel}</span>
-          <span>·</span>
+          <span aria-hidden="true">·</span>
           <span>{project.shortCategory}</span>
         </span>
         {project.awardBadge && (
@@ -60,24 +58,20 @@ const accent = PROJECT_ACCENT_STYLES[project.accentTheme];
         )}
       </div>
 
-      <!-- Title -->
       <h3 class="font-['Archivo_Black'] text-lg sm:text-xl text-[var(--color-ink)] leading-snug line-clamp-2">
         {project.title}
       </h3>
 
-      <!-- Max 2-Line Description -->
-      <p class="font-['Space_Grotesk'] text-xs sm:text-sm text-neutral-700 leading-relaxed line-clamp-2">
+      <p class="font-['Space_Grotesk'] text-xs sm:text-sm text-[var(--color-ink-muted)] leading-relaxed line-clamp-2">
         {project.shortDescription}
       </p>
     </div>
 
-    <!-- Compact Expand Hint -->
     <div class="pt-2.5 border-t-[2px] border-[var(--color-ink)]/15 flex items-center justify-between gap-2 w-full">
-      <span class="font-['JetBrains_Mono'] text-xs font-bold uppercase tracking-wider text-[var(--color-ink)] inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
-        <span>Lihat detail</span>
-        <span aria-hidden="true">→</span>
+      <span class="font-['JetBrains_Mono'] text-xs font-bold uppercase tracking-wider text-[var(--color-ink)] group-hover:text-[var(--color-telkom)] transition-colors">
+        Buka studi kasus
       </span>
-      <span class={`font-['JetBrains_Mono'] text-[10px] font-bold px-2 py-0.5 ${accent.barBgClass} ${accent.barTextClass} border border-[var(--color-ink)] truncate max-w-[175px]`}>
+      <span class="font-['JetBrains_Mono'] text-[10px] font-bold px-2 py-0.5 bg-[var(--color-canvas)] text-[var(--color-ink)] border border-[var(--color-ink)] truncate max-w-[175px]">
         {project.domain}
       </span>
     </div>

@@ -1,14 +1,18 @@
 @import "tailwindcss";
+@source not "../../DESIGN.md";
+@source not "../../anti-slop";
 @custom-variant hover (&:hover);
 
 @theme {
   --color-canvas: #F4F0E6;
   --color-canvas-card: #FFFFFF;
+  --color-surface-subtle: #EBE5D7;
   --color-ink: #0A0A0A;
+  --color-ink-muted: #4A4A4A;
   --color-telkom: #B3202A;
   --color-highlight: #FFD23F;
-  --color-accent-blue: #3A5BFF;
-  --color-mint: #7BE0B3;
+  --color-accent-blue: #1D3FD6;
+  --color-dark-surface: #171717;
 
   --font-heading: 'Archivo Black', -apple-system, sans-serif;
   --font-body: 'Space Grotesk', sans-serif;
@@ -42,6 +46,29 @@
     overflow-x: hidden;
   }
 
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="switch"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent-blue);
+    outline-offset: 2px;
+  }
+
   ::selection {
     background-color: var(--color-highlight);
     color: #0A0A0A;
@@ -54,7 +81,25 @@
   }
 }
 
-/* Neo-Brutalist Utility Classes */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 100;
+  background-color: #0A0A0A;
+  color: #FFD23F;
+  border: 3px solid #FFD23F;
+  padding: 12px 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
 .brutal-border {
   border: 3px solid #0A0A0A;
 }
@@ -98,7 +143,6 @@
   border: 3px solid #0A0A0A;
   box-shadow: 5px 5px 0px #0A0A0A;
   transition: transform 150ms cubic-bezier(0, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0, 0, 0.2, 1);
-  cursor: pointer;
   user-select: none;
 }
 
@@ -124,11 +168,7 @@
   box-shadow: 7px 7px 0px #0A0A0A;
 }
 
-/* =========================================================================
-   NEO-BRUTALIST MOTION & ENTRANCE SYSTEM
-   Decisive, snappy (180-260ms), zero-blur, physical spring-like snap.
-   ========================================================================= */
-
+/* Neo-brutalist entrance and scroll-reveal animations */
 @keyframes brutal-snap-in {
   0% {
     opacity: 0;
@@ -154,7 +194,7 @@
 @keyframes sticker-slap {
   0% {
     opacity: 0;
-    transform: scale(1.25) rotate(4deg) translateY(-10px);
+    transform: scale(1.2) rotate(4deg) translateY(-10px);
   }
   65% {
     transform: scale(0.98) rotate(-3deg) translateY(2px);
@@ -171,7 +211,7 @@
     transform: scale(0);
   }
   60% {
-    transform: scale(1.25);
+    transform: scale(1.2);
   }
   100% {
     opacity: 1;
@@ -179,7 +219,6 @@
   }
 }
 
-/* Hero Landing Page Load Animations */
 .hero-snap-1 {
   animation: brutal-snap-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: 60ms;
@@ -210,8 +249,6 @@
   animation-delay: 380ms;
 }
 
-/* Progressive Enhancement Scroll Reveal Classes:
-   Only applied when javascript is ready on <html> */
 html.js-ready .scroll-reveal {
   opacity: 0;
   transform: translateY(22px);
@@ -236,7 +273,6 @@ html.js-ready .scroll-reveal-scale.is-revealed {
   transform: scale(1);
 }
 
-/* Stagger Delay Classes */
 .stagger-1 { transition-delay: 50ms !important; }
 .stagger-2 { transition-delay: 100ms !important; }
 .stagger-3 { transition-delay: 150ms !important; }
@@ -244,7 +280,6 @@ html.js-ready .scroll-reveal-scale.is-revealed {
 .stagger-5 { transition-delay: 250ms !important; }
 .stagger-6 { transition-delay: 300ms !important; }
 
-/* Timeline Node Pop */
 .timeline-item .timeline-node {
   transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -267,7 +302,7 @@ html.js-ready .timeline-item.is-revealed .timeline-node {
   }
 }
 
-/* Interactive Hero Lanyard ID Card */
+/* Interactive hero lanyard ID card */
 .lanyard-card-draggable {
   transform-origin: 50% 0%;
   will-change: transform;

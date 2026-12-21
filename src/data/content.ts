@@ -5,12 +5,12 @@ export interface Metric {
   detail: string;
 }
 
-export type ProjectThemeAccent = 'highlight' | 'telkom' | 'accent-blue' | 'mint';
+export type ProjectThemeAccent = 'highlight' | 'telkom' | 'accent-blue' | 'ink';
 
 export interface ProjectModuleHighlight {
   label: string;
   badge: string;
-  badgeTone: 'white' | 'highlight' | 'mint';
+  badgeTone: 'white' | 'highlight' | 'subtle';
   titleColor: 'ink' | 'telkom' | 'accent-blue';
   description: string;
 }
@@ -135,18 +135,9 @@ export interface ServicePackage {
   isPopular?: boolean;
 }
 
-export interface TestimonialItem {
-  id: string;
-  quote: string;
-  author: string;
-  role: string;
-  organization: string;
-  placeholderTag: string;
-}
-
 export const siteContent = {
   meta: {
-    title: 'Adzka Arroya — Full-Stack Builder & Educator | Telkom University',
+    title: 'Adzka Arroya | Full-Stack Builder & Educator, Telkom University',
     description: 'Portofolio Muhammad Adzka Arroya: Builder web berskala nyata untuk 4.500+ warga desa Denanyar, Juara 1 BizCREATE 2026, dan pengajar IT & STEM.',
     author: 'Muhammad Adzka Arroya',
     url: 'https://www.adzkaarroya.my.id',
@@ -218,7 +209,7 @@ export const siteContent = {
     {
       id: 'desa-denanyar',
       numberLabel: '01',
-      badge: 'PROYEK #01 — GOVTECH PELAYANAN PUBLIK',
+      badge: 'PROYEK #01: GOVTECH PELAYANAN PUBLIK',
       shortCategory: 'GOVTECH WEB APP',
       accentTheme: 'highlight',
       domain: 'denanyar-tangen.desa.id',
@@ -287,14 +278,14 @@ export const siteContent = {
     {
       id: 'telugig',
       numberLabel: '02',
-      badge: 'PROYEK #02 — STARTUP & BIZ PLAN KAMPUS',
+      badge: 'PROYEK #02: STARTUP & BIZ PLAN KAMPUS',
       shortCategory: 'STARTUP & PROTOTYPE',
-      awardBadge: '🏆 JUARA 1 BIZCREATE 2026',
+      awardBadge: 'JUARA 1 BIZCREATE 2026',
       accentTheme: 'telkom',
       domain: 'tel-u-gig.vercel.app',
       thumbnail: '/images/telugig-prototype.jpg',
       shortDescription: 'Juara 1 BizCREATE 2026: marketplace freelance mahasiswa Telkom x UMKM lokal dengan skema 0% komisi & Escrow.',
-      title: 'TelUGig — Hyper-Local Campus Freelance',
+      title: 'TelUGig: Hyper-Local Campus Freelance',
       subtitle: 'Platform Penghubung Talenta Mahasiswa Telkom University x Digitalisasi UMKM Lokal',
       role: 'Co-Founder & Business/Tech Strategist (Tim Power Ranger Bojongsoang)',
       period: 'Oktober 2026',
@@ -330,7 +321,7 @@ export const siteContent = {
         {
           label: 'Fitur 03: Alur Escrow',
           badge: 'DP 50% Wajib',
-          badgeTone: 'mint',
+          badgeTone: 'subtle',
           titleColor: 'ink',
           description: 'Panel anggaran terproteksi dan toggle Alur Escrow untuk mensimulasikan kewajiban DP 50% guna mengamankan pembayaran bagi kedua belah pihak.',
         },
@@ -360,13 +351,13 @@ export const siteContent = {
     {
       id: 'it-helpdesk-system',
       numberLabel: '03',
-      badge: 'PROYEK #03 — TUGAS AKHIR PENGEMBANGAN APLIKASI WEBSITE',
+      badge: 'PROYEK #03: TUGAS AKHIR PENGEMBANGAN APLIKASI WEBSITE',
       shortCategory: 'FULL-STACK LARAVEL 13',
       accentTheme: 'accent-blue',
       domain: 'helpdesk-it-gacor.vercel.app',
       thumbnail: '/images/it-helpdesk-hero.jpg',
       shortDescription: 'Portal helpdesk Laravel 13 & Sanctum REST API dengan nomor tiket otomatis, Knowledge Base mandiri, dan inventaris aset PC.',
-      title: 'IT Helpdesk System — Tugas Akhir Pengembangan Aplikasi Website',
+      title: 'IT Helpdesk System: Tugas Akhir Pengembangan Aplikasi Website',
       subtitle: 'Portal Pelaporan Kendala IT Terpusat, Knowledge Base Mandiri, Inventaris Aset PC & RESTful API',
       role: 'Full-Stack Web Developer (Laravel 13 & Sanctum API)',
       period: 'Desember 2026',
@@ -401,7 +392,7 @@ export const siteContent = {
         {
           label: 'Modul 03: Admin CRUD & REST API',
           badge: 'Sanctum Auth',
-          badgeTone: 'mint',
+          badgeTone: 'subtle',
           titleColor: 'ink',
           description: 'Panel /admin/* (Kategori, Artikel KB, Teknisi, Aset PC) terproteksi role:admin serta endpoint JSON /api/kategori, /api/knowledge-base, & /api/user.',
         },
@@ -422,18 +413,18 @@ export const siteContent = {
     {
       id: 'soiloap',
       numberLabel: '04',
-      badge: 'PROYEK #04 — ECO-CIRCULAR BUSINESS & PROTOTYPE',
+      badge: 'PROYEK #04: ECO-CIRCULAR BUSINESS & PROTOTYPE',
       shortCategory: 'ECO-CIRCULAR BIZ PLAN',
-      awardBadge: '🏅 SEMIFINALIST BPC UNTIDAR 2026',
-      accentTheme: 'mint',
+      awardBadge: 'SEMIFINALIST BPC UNTIDAR 2026',
+      accentTheme: 'ink',
       domain: 'soil-oap.vercel.app',
       thumbnail: '/images/soiloap-prototype.jpg',
       shortDescription: 'Semifinalis Nasional BPC Fisipreneur UNTIDAR 2026: konversi minyak jelantah UMKM menjadi sabun cuci piring sirkular SNI.',
-      title: 'SoilOAP — Sabun Cuci Piring & Dapur Sirkular',
+      title: 'SoilOAP: Sabun Cuci Piring & Dapur Sirkular',
       subtitle: 'Ekonomi Sirkular Konversi Minyak Jelantah Melalui Skema Kemitraan Inklusif dengan UMKM Kuliner',
       role: 'Ketua Tim & Business/Product Strategist (Telkom University)',
       period: 'November 2026',
-      client: 'National Business Plan Competition Fisipreneur 2026 — Universitas Tidar (UNTIDAR)',
+      client: 'National Business Plan Competition Fisipreneur 2026, Universitas Tidar (UNTIDAR)',
       targetAudience: 'UMKM Kuliner (Bojongsoang, Dayeuhkolot, Baleendah) & Rumah Tangga',
       problem: 'Observasi lapangan pada 30 UMKM kuliner di sepanjang kawasan Bojongsoang & Dayeuhkolot menunjukkan tiap warung menghasilkan rata-rata 8–15 liter minyak jelantah per bulan, namun kerap dibuang ke drainase atau bergantung pada pengepul informal yang harganya fluktuatif. Di saat bersamaan, warung makan dan rumah tangga harus mengeluarkan biaya rutin Rp13.000–Rp20.000 per 500 mL untuk sabun cuci piring komersial.',
       problemNote: 'Celah Pasar: Menjembatani limbah jelantah UMKM menuju kebutuhan sabun dapur higienis & ekonomis.',
@@ -464,7 +455,7 @@ export const siteContent = {
         {
           label: 'Pilar 03: Unit Economics & Varian',
           badge: 'BEP 437 Unit',
-          badgeTone: 'mint',
+          badgeTone: 'subtle',
           titleColor: 'ink',
           description: '4 SKU (Reguler Rp10rb, Paket 3 Rp27rb, Jeriken 5L Rp80rb, Refill Rp8rb), HPP Rp5.500, laba bersih Thn 1 Rp35,35 jt & ROI CAPEX 5,1 bulan.',
         },
@@ -477,7 +468,7 @@ export const siteContent = {
       },
       resultsTitle: 'CAPAIAN KOMPETISI & DAMPAK PROYEKSI',
       results: [
-        'Lolos sebagai Semifinalist National Business Plan Competition Fisipreneur 2026 — Universitas Tidar (UNTIDAR).',
+        'Lolos sebagai Semifinalist National Business Plan Competition Fisipreneur 2026, Universitas Tidar (UNTIDAR).',
         'Proyeksi Tahun 1 menargetkan 25 mitra UMKM dan mengalihkan minimal 1.800 liter minyak jelantah per tahun dari drainase.',
         'Struktur biaya ramping: HPP Rp5.500/500 mL, harga rata-rata tertimbang Rp9.000 (margin kotor 38,9%), dan laba bersih Tahun 1 Rp35,35 juta.',
         'Menghadirkan web showcase interaktif di soil-oap.vercel.app untuk edukasi proses kimia dan akuisisi mitra UMKM kuliner.',
@@ -496,7 +487,7 @@ export const siteContent = {
       title: 'IT Dev Director',
       organization: 'Society of Renewable Energy (SRE) Telkom University',
       category: 'Kepemimpinan & Engineering',
-      badgeColor: '#7BE0B3',
+      badgeColor: '#B3202A',
       highlights: [
         'Memimpin divisi IT Development dalam merancang arsitektur, mengembangkan, dan memelihara ekosistem digital end-to-end organisasi.',
         'Mensupervisi langsung Project Managers (PIC) dan staf developer, mengawal eksekusi sprint, standar teknis, arsitektur sistem, dan alur kerja deployment di berbagai platform web.',
@@ -542,16 +533,16 @@ export const siteContent = {
         'Melakukan riset dan analisis data terapan untuk mendukung proyek laboratorium dan studi teknologi informasi terkini.',
         'Berkolaborasi erat bersama tim peneliti laboratorium dalam merumuskan solusi komputasional dan mendokumentasikan temuan teknis.',
       ],
-      badgeColor: '#3A5BFF',
+      badgeColor: '#1D3FD6',
       media: {
         image: '/images/sag-research-assistant.jpg',
-        caption: 'Tim Research Assistant (Research Division) — SAG Laboratory Telkom University',
+        caption: 'Tim Research Assistant (Research Division), SAG Laboratory Telkom University',
         objectPosition: '50% 60%',
       },
     },
     {
       period: '26 November 2026',
-      title: 'Master of Ceremonies — Pengabdian Masyarakat 2026',
+      title: 'Master of Ceremonies: Pengabdian Masyarakat 2026',
       organization: 'SAG Laboratory (Research Division), Telkom University · SMK Telkom Bandung',
       category: 'Pengabdian Masyarakat',
       highlights: [
@@ -585,12 +576,12 @@ export const siteContent = {
       badgeColor: '#FFD23F',
       media: {
         image: '/images/sag-practicum-assistant.jpg',
-        caption: 'Tim Asisten Praktikum Pengantar Sistem Informasi — SAG Laboratory Telkom University',
+        caption: 'Tim Asisten Praktikum Pengantar Sistem Informasi, SAG Laboratory Telkom University',
       },
     },
     {
       period: 'November 2026 - Sekarang',
-      title: 'Active Member — Himpunan Mahasiswa Sistem Informasi (HMSI)',
+      title: 'Active Member, Himpunan Mahasiswa Sistem Informasi (HMSI)',
       organization: 'HMSI Telkom University',
       category: 'Organisasi Mahasiswa',
       highlights: [
@@ -598,7 +589,7 @@ export const siteContent = {
         'Menuntaskan pembekalan terstruktur mengenai tata kelola organisasi mahasiswa, kerja sama tim, kepemimpinan dasar, dan budaya akademik Sistem Informasi.',
         'Berpartisipasi aktif dalam inisiatif himpunan, diskusi berbagi pengetahuan, lokakarya jurusan, serta kolaborasi lintas angkatan.',
       ],
-      badgeColor: '#3A5BFF',
+      badgeColor: '#1D3FD6',
       media: {
         image: '/images/hmsi-member.jpg',
         caption: 'Pelantikan Resmi Anggota Himpunan Mahasiswa Sistem Informasi (HMSI) Telkom University',
@@ -617,7 +608,7 @@ export const siteContent = {
       badgeColor: '#FFD23F',
       media: {
         image: '/images/ruangguru-roblox-mentor.jpg',
-        caption: 'Sesi Mentoring & Panduan LMS Roblox Studio — Ruangguru x Roblox Scholarship Program',
+        caption: 'Sesi Mentoring & Panduan LMS Roblox Studio, Ruangguru x Roblox Scholarship Program',
         objectPosition: '50% 60%',
       },
     },
@@ -633,7 +624,7 @@ export const siteContent = {
       badgeColor: '#FFD23F',
       media: {
         image: '/images/hamidah-it-teacher.jpg',
-        caption: 'Kegiatan Mengajar IT di Kelas — Sekolah Hamidah Sampurna',
+        caption: 'Kegiatan Mengajar IT di Kelas, Sekolah Hamidah Sampurna',
         objectPosition: '50% 82%',
       },
     },
@@ -649,7 +640,7 @@ export const siteContent = {
       badgeColor: '#B3202A',
       media: {
         image: '/images/hamidah-handover.jpg',
-        caption: 'Serah Terima Resmi Sistem Web — Hamidah Group',
+        caption: 'Serah Terima Resmi Sistem Web, Hamidah Group',
         objectPosition: '50% 30%',
       },
     },
@@ -661,10 +652,10 @@ export const siteContent = {
       highlights: [
         'Berkontribusi dalam proyek riset akademik berfokus pada algoritma Machine Learning dan integrasi teknologi pada Pusat Unggulan Iptek Telkom University.',
       ],
-      badgeColor: '#3A5BFF',
+      badgeColor: '#1D3FD6',
       media: {
         image: '/images/aicoms-internship.jpg',
-        caption: 'Pengembangan Aplikasi & Riset Laboratorium — PUI-PT AICOMS Telkom University',
+        caption: 'Pengembangan Aplikasi & Riset Laboratorium, PUI-PT AICOMS Telkom University',
         objectPosition: '50% 22%',
       },
     },
@@ -680,7 +671,7 @@ export const siteContent = {
       badgeColor: '#B3202A',
       media: {
         image: '/images/denanyar-hero.jpg',
-        caption: 'Portal Layanan Publik Resmi Desa Denanyar — denanyar-tangen.desa.id',
+        caption: 'Portal Layanan Publik Resmi Desa Denanyar (denanyar-tangen.desa.id)',
         objectPosition: '0% 50%',
       },
     },
@@ -696,7 +687,7 @@ export const siteContent = {
       badgeColor: '#0A0A0A',
       media: {
         image: '/images/rudy-web-dev.jpg',
-        caption: 'Pengembangan Web & Konten Produk Digital — Rudy Project Indonesia',
+        caption: 'Pengembangan Web & Konten Produk Digital, Rudy Project Indonesia',
         objectPosition: '50% 32%',
       },
     },
@@ -706,7 +697,7 @@ export const siteContent = {
     {
       category: 'LABORATORIUM & RISET',
       title: 'Asisten Riset & Praktikum (5 Modul)',
-      institution: 'SAG Laboratory — Telkom University',
+      institution: 'SAG Laboratory, Telkom University',
       period: 'Sep 2026 - Sekarang (Aktif)',
       description: 'Aktif membimbing mahasiswa S1 Sistem Informasi di 5 modul praktikum inti (Word, Excel, Canva, Power BI, WordPress) serta menjalankan riset terapan di Research Division SAG Lab. Berfokus pada logika praktis dan pemecahan masalah komputasional.',
       stats: 'Research Division & 5 Modul Praktikum Lab',
@@ -759,7 +750,7 @@ export const siteContent = {
     },
     {
       category: 'Pedagogi & Edukasi Teknis',
-      description: 'Kemampuan langka menerjemahkan kode menjadi materi pembelajaran yang jelas.',
+      description: 'Menyusun kurikulum praktik dan membimbing materi teknis bagi mahasiswa serta siswa non-teknis.',
       skills: ['Asistensi Praktikum Lab', 'Penyusunan Kurikulum IT', 'Pengajaran Algoritma Pemula', 'Mentoring Interaktif', 'Bilingual IT (ID/EN)'],
     },
   ] as SkillCategory[],
@@ -831,7 +822,7 @@ export const siteContent = {
       image: '/images/cert-idx-spm.jpg',
     },
     {
-      title: 'Semifinalist — Business Plan Competition (The 21st Management E[x]posed)',
+      title: 'Semifinalist: Business Plan Competition (The 21st Management E[x]posed)',
       issuer: 'MSS FEB UI (Universitas Indonesia)',
       date: '2026',
       category: 'Kompetisi',
@@ -861,7 +852,7 @@ export const siteContent = {
     {
       id: 'paket-dashboard-bi',
       name: 'Dashboard Business Intelligence & Data Viz',
-      tagline: 'Ubah spreadsheet berantakan menjadi panel kendali keputusan bisnis yang jernih.',
+      tagline: 'Mengolah data operasional dari spreadsheet atau database menjadi dasbor KPI yang jelas bagi pengambil keputusan.',
       targetClient: 'UMKM, Startups, Unit Usaha Kampus, atau Lembaga Riset',
       priceNote: 'Rp 3.500.000 – Rp 7.500.000',
       durationNote: '2 – 3 minggu pengerjaan',
@@ -891,38 +882,6 @@ export const siteContent = {
       ],
     },
   ] as ServicePackage[],
-
-  // Set to true to show testimonials; set to false if real testimonials are not yet collected
-  // As requested: "Jika tidak ada data, sembunyikan seksi lewat satu flag di config"
-  testimonialsConfig: {
-    showTestimonials: false, // Ubah ke true jika data kutipan asli sudah diisi
-    items: [
-      {
-        id: 'testi-1',
-        placeholderTag: '[ISI: KUTIPAN ASLI DARI KEPALA DESA DENANYAR]',
-        quote: '[ISI: "Sistem surat menyurat online yang dibangun Adzka memangkas waktu tunggu warga kami dan memudahkan aparatur desa memantau administrasi secara tertib."]',
-        author: '[ISI: Nama Kepala Desa / Perangkat Desa]',
-        role: '[ISI: Kepala Desa Denanyar]',
-        organization: 'Pemerintah Desa Denanyar, Kec. Tangen, Kab. Sragen',
-      },
-      {
-        id: 'testi-2',
-        placeholderTag: '[ISI: KUTIPAN ASLI DARI KOORDINATOR SAG LAB]',
-        quote: '[ISI: "Adzka memiliki dedikasi tinggi dalam membimbing 5 modul praktikum; penjelasannya runtut dan mahasiswa sangat terbantu."]',
-        author: '[ISI: Nama Dosen Pembina / Koordinator Lab]',
-        role: '[ISI: Koordinator Praktikum]',
-        organization: 'SAG Laboratory, Telkom University',
-      },
-      {
-        id: 'testi-3',
-        placeholderTag: '[ISI: KUTIPAN ASLI DARI RUANGGURU / SEKOLAH HAMIDAH]',
-        quote: '[ISI: "Pendekatan Adzka dalam mengajarkan logika komputasi dan scripting game membuat siswa sangat antusias dan cepat menguasai konsep dasar."]',
-        author: '[ISI: Nama Rekan Pengajar / Koordinator Program]',
-        role: '[ISI: Koordinator Program STEM]',
-        organization: 'Ruangguru / Sekolah Hamidah',
-      },
-    ] as TestimonialItem[],
-  },
 
   education: [
     {

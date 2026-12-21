@@ -3,38 +3,35 @@ import { siteContent } from '../data/content';
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="bg-white border-t-[3px] border-black py-8">
+<footer class="bg-white border-t-[3px] border-[var(--color-ink)] py-8">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-      
-      <!-- Left: Identity & Year -->
-      <div class="flex flex-wrap items-center gap-3 text-center md:text-left">
-        <span class="font-['Archivo_Black'] text-lg text-black">
+
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 text-center md:text-left">
+        <span class="font-['Archivo_Black'] text-lg text-[var(--color-ink)]">
           {siteContent.personal.displayName}
         </span>
-        <span class="font-['JetBrains_Mono'] text-xs text-neutral-500 font-bold">
-          © {currentYear} • Sistem Informasi Telkom University
+        <span class="font-['JetBrains_Mono'] text-xs text-[var(--color-ink-muted)] font-bold">
+          © {currentYear} · Sistem Informasi Telkom University
         </span>
       </div>
 
-      <!-- Center / Right: Nav shortcuts -->
-      <div class="flex flex-wrap items-center justify-center gap-6 font-['JetBrains_Mono'] text-xs font-bold uppercase text-neutral-800">
-        <a href="#studi-kasus" class="hover:text-[#B3202A] transition-colors">Proyek</a>
-        <a href="#pengalaman" class="hover:text-[#B3202A] transition-colors">Pengalaman</a>
-        <a href="#riset-mengajar" class="hover:text-[#B3202A] transition-colors">Mengajar</a>
-        <a href="#keahlian" class="hover:text-[#B3202A] transition-colors">Keahlian</a>
-        <a href="#layanan" class="hover:text-[#B3202A] transition-colors">Layanan</a>
-        <a href="#kontak" class="hover:text-[#B3202A] transition-colors">Kontak</a>
-      </div>
+      <nav aria-label="Navigasi footer" class="flex flex-wrap items-center justify-center gap-1 sm:gap-2 font-['JetBrains_Mono'] text-xs font-bold uppercase text-[var(--color-ink)]">
+        <a href="#studi-kasus" class="min-h-[44px] inline-flex items-center px-2.5 hover:text-[var(--color-telkom)] transition-colors">Proyek</a>
+        <a href="#pengalaman" class="min-h-[44px] inline-flex items-center px-2.5 hover:text-[var(--color-telkom)] transition-colors">Pengalaman</a>
+        <a href="#riset-mengajar" class="min-h-[44px] inline-flex items-center px-2.5 hover:text-[var(--color-telkom)] transition-colors">Mengajar</a>
+        <a href="#keahlian" class="min-h-[44px] inline-flex items-center px-2.5 hover:text-[var(--color-telkom)] transition-colors">Keahlian</a>
+        <a href="#layanan" class="min-h-[44px] inline-flex items-center px-2.5 hover:text-[var(--color-telkom)] transition-colors">Layanan</a>
+        <a href="#kontak" class="min-h-[44px] inline-flex items-center px-2.5 hover:text-[var(--color-telkom)] transition-colors">Kontak</a>
+      </nav>
 
-      <!-- Top anchor button -->
       <a
         href="#"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F4F0E6] border-[2px] border-black font-['JetBrains_Mono'] text-xs font-bold text-black shadow-[2px_2px_0_#000] hover:bg-[#FFD23F] transition-colors"
+        class="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 bg-[var(--color-canvas)] border-[2px] border-[var(--color-ink)] font-['JetBrains_Mono'] text-xs font-bold uppercase text-[var(--color-ink)] hover:bg-[var(--color-highlight)] transition-colors"
         aria-label="Kembali ke atas halaman"
       >
         <span>Ke Atas</span>
-        <svg class="w-3.5 h-3.5 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <svg class="w-3.5 h-3.5 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
         </svg>
       </a>
