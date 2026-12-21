@@ -149,7 +149,7 @@ export const siteContent = {
     title: 'Adzka Arroya — Full-Stack Builder & Educator | Telkom University',
     description: 'Portofolio Muhammad Adzka Arroya: Builder web berskala nyata untuk 4.500+ warga desa Denanyar, Juara 1 BizCREATE 2026, dan pengajar IT & STEM.',
     author: 'Muhammad Adzka Arroya',
-    url: 'https://adzkaarroya.my.id',
+    url: 'https://www.adzkaarroya.my.id',
   },
 
   personal: {
